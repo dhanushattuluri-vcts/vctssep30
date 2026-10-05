@@ -1367,34 +1367,6 @@ export default function Vlsi({ navigationRequest }) {
         </div>
       </section>
 
-      {/* Semiconductor capability brochure */}
-
-      <section className="brochure-section">
-        <div className="container">
-          <div className="brochure-card vlsipg-reveal">
-            <div className="brochure-content">
-              <h3 className="brochure-title">
-                <em>Semiconductor Engineering</em> Capability Brochure
-              </h3>
-              <p className="brochure-description">
-                Learn about our complete engineering workflow, technologies, development process, industries, and project delivery approach.
-              </p>
-              <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
-                className="vlsipg-btn vlsipg-btn-primary brochure-btn"
-              >
-                <span className="vlsipg-btn__label">Download Brochure</span>
-                <span className="vlsipg-btn__icon" aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <div className="brochure-visual">
-              <img src={imageUrl("semiconductor_brochure.webp")} alt="Semiconductor engineering wafer probing" decoding="async" />
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Frequently asked engagement questions */}
 
       <section className="section faq-section" id="faq">

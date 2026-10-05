@@ -274,13 +274,7 @@ export default function Header({ currentPage, setCurrentPage }) {
             </a>
           </div>
 
-          <a className="login-link desktop-login" href="#" onClick={(event) => navigate(event, null)}>
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <circle cx="10" cy="6.4" r="3.2" />
-              <path d="M3.8 17c.4-3.1 2.4-5 6.2-5s5.8 1.9 6.2 5" />
-            </svg>
-            Log In
-          </a>
+
 
           <button
             type="button"
@@ -311,10 +305,13 @@ export default function Header({ currentPage, setCurrentPage }) {
                 <span>Careers</span>
                 <ArrowRight />
               </button>
-              <button type="button" className={activeCompanyCategory === 'blog' ? 'is-active' : ''} onMouseEnter={() => setActiveCompanyCategory('blog')} onFocus={() => setActiveCompanyCategory('blog')} onClick={() => setActiveCompanyCategory('blog')}>
-                <span>Blog</span>
-                <ArrowRight />
-              </button>
+              <div className="blog-coming-soon-wrapper">
+                <button type="button" className={`blog-coming-soon-btn${activeCompanyCategory === 'blog' ? ' is-active' : ''}`} onMouseEnter={() => setActiveCompanyCategory('blog')} onFocus={() => setActiveCompanyCategory('blog')} onClick={() => setActiveCompanyCategory('blog')}>
+                  <span>Blog</span>
+                  <ArrowRight />
+                </button>
+                <span className="blog-coming-soon-badge" aria-hidden="true">Coming Soon</span>
+              </div>
             </nav>
             <aside className="mega-detail company-mega-detail" aria-label={`${activeCompanyCategory} section`}>
               <div className="mega-detail-copy">
@@ -328,14 +325,19 @@ export default function Header({ currentPage, setCurrentPage }) {
                     </a>
                   </>
                 ) : activeCompanyCategory === 'blog' ? (
-                  <>
-                    <span className="mega-eyebrow">VCONNECTTECH INSIGHTS</span>
-                    <h2>Ideas, insights, and engineering in motion.</h2>
-                    <p>Explore practical perspectives on systems engineering, intelligent products, and the technologies shaping what comes next.</p>
-                    <a href="#" onClick={(event) => event.preventDefault()}>
-                      Explore the Blog <ArrowRight />
-                    </a>
-                  </>
+                  <div className="blog-detail-coming-soon-wrapper">
+                    <div className="blog-detail-blurred">
+                      <span className="mega-eyebrow">VCONNECTTECH INSIGHTS</span>
+                      <h2>Ideas, insights, and engineering in motion.</h2>
+                      <p>Explore practical perspectives on systems engineering, intelligent products, and the technologies shaping what comes next.</p>
+                      <a href="#" onClick={(event) => event.preventDefault()}>
+                        Explore the Blog <ArrowRight />
+                      </a>
+                    </div>
+                    <div className="blog-detail-coming-soon-overlay" aria-hidden="true">
+                      <span className="blog-detail-coming-soon-text">Coming Soon</span>
+                    </div>
+                  </div>
                 ) : (
                   <>
                     <span className="mega-eyebrow">ABOUT VCONNECTTECH SYSTEMS</span>
@@ -361,26 +363,44 @@ export default function Header({ currentPage, setCurrentPage }) {
         <section className="mega-menu" aria-label="What We Do menu">
           <div className="header-container mega-menu-grid">
             <nav className="mega-index" aria-label="What We Do categories">
-              {['services', 'technologies', 'industries'].map((category) => (
+              <button
+                type="button"
+                className={activeCategory === 'services' ? 'is-active' : ''}
+                aria-pressed={activeCategory === 'services'}
+                onMouseEnter={() => setActiveCategory('services')}
+                onFocus={() => setActiveCategory('services')}
+                onClick={() => setActiveCategory('services')}
+              >
+                <span>Services</span>
+                <ArrowRight />
+              </button>
+              <button
+                type="button"
+                className={activeCategory === 'technologies' ? 'is-active' : ''}
+                aria-pressed={activeCategory === 'technologies'}
+                onMouseEnter={() => setActiveCategory('technologies')}
+                onFocus={() => setActiveCategory('technologies')}
+                onClick={(event) => {
+                  navigate(event, 'technologies');
+                }}
+              >
+                <span>Technologies</span>
+                <ArrowRight />
+              </button>
+              <div className="blog-coming-soon-wrapper">
                 <button
                   type="button"
-                  key={category}
-                  className={activeCategory === category ? 'is-active' : ''}
-                  aria-pressed={activeCategory === category}
-                  onMouseEnter={() => setActiveCategory(category)}
-                  onFocus={() => setActiveCategory(category)}
-                  onClick={(event) => {
-                    if (category === 'technologies') {
-                      navigate(event, 'technologies');
-                      return;
-                    }
-                    setActiveCategory(category);
-                  }}
+                  className={`blog-coming-soon-btn${activeCategory === 'industries' ? ' is-active' : ''}`}
+                  aria-pressed={activeCategory === 'industries'}
+                  onMouseEnter={() => setActiveCategory('industries')}
+                  onFocus={() => setActiveCategory('industries')}
+                  onClick={() => setActiveCategory('industries')}
                 >
-                  <span>{category.charAt(0).toUpperCase() + category.slice(1)}</span>
+                  <span>Industries</span>
                   <ArrowRight />
                 </button>
-              ))}
+                <span className="blog-coming-soon-badge" aria-hidden="true">Coming Soon</span>
+              </div>
             </nav>
 
             {activeCategory === 'services' && (
@@ -411,7 +431,27 @@ export default function Header({ currentPage, setCurrentPage }) {
               </div>
             )}
 
-            {activeCategory === 'industries' && <div className="mega-detail" />}
+            {activeCategory === 'industries' && (
+              <aside className="mega-detail company-mega-detail" aria-label="Industries section">
+                <div className="mega-detail-copy">
+                  <div className="blog-detail-coming-soon-wrapper">
+                    <div className="blog-detail-blurred">
+                      <span className="mega-eyebrow">INDUSTRY SOLUTIONS</span>
+                      <h2>Tailored engineering across key verticals.</h2>
+                      <p>
+                        From semiconductor and automotive to consumer electronics and industrial automation, delivering domain-specific hardware and software engineering.
+                      </p>
+                      <a href="#" onClick={(event) => event.preventDefault()}>
+                        Explore Industries <ArrowRight />
+                      </a>
+                    </div>
+                    <div className="blog-detail-coming-soon-overlay" aria-hidden="true">
+                      <span className="blog-detail-coming-soon-text">Coming Soon</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            )}
           </div>
         </section>
       </div>
@@ -434,7 +474,10 @@ export default function Header({ currentPage, setCurrentPage }) {
             <div className={`mobile-accordion-panel ${mobileSection === 'company' ? 'is-open' : ''}`} id="mobile-company-menu">
               <a href="/about" aria-current={currentPage === 'about' ? 'page' : undefined} onClick={(event) => navigate(event, 'about')}>About Us</a>
               <a href="/careers" aria-current={careersActive ? 'page' : undefined} onClick={(event) => navigate(event, 'careers')}>Careers</a>
-              <a href="#" onClick={(event) => navigate(event, null)}>Blog</a>
+              <div className="blog-coming-soon-wrapper mobile-blog-wrapper">
+                <a href="#" onClick={(event) => event.preventDefault()} className="blog-coming-soon-link">Blog</a>
+                <span className="blog-coming-soon-badge" aria-hidden="true">Coming Soon</span>
+              </div>
             </div>
           </div>
 
@@ -455,13 +498,16 @@ export default function Header({ currentPage, setCurrentPage }) {
                 </a>
               ))}
               <a className="mobile-category-link" href="/technologies" aria-current={currentPage === 'technologies' ? 'page' : undefined} onClick={(event) => navigate(event, 'technologies')}>Technologies</a>
-              <a className="mobile-category-link" href="#" onClick={(event) => navigate(event, null)}>Industries</a>
+              <div className="blog-coming-soon-wrapper mobile-blog-wrapper">
+                <a href="#" onClick={(event) => event.preventDefault()} className="blog-coming-soon-link mobile-category-link">Industries</a>
+                <span className="blog-coming-soon-badge" aria-hidden="true">Coming Soon</span>
+              </div>
             </div>
           </div>
 
           <a href="/hackathon" aria-current={currentPage === 'hackathon' ? 'page' : undefined} onClick={(event) => navigate(event, 'hackathon')}>Marathon</a>
           <a href="/contact" aria-current={currentPage === 'contact' ? 'page' : undefined} onClick={(event) => navigate(event, 'contact')}>Contact Us</a>
-          <a className="mobile-login-link" href="#" onClick={(event) => navigate(event, null)}>Log In <ArrowRight /></a>
+
         </nav>
       </div>
 

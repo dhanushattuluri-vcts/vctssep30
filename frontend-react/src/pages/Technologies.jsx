@@ -2050,32 +2050,6 @@ export default function Technologies() {
         </div>
       </section>
 
-      <section className="techpg-brochure-section">
-        <div className="container">
-          <div className="techpg-brochure-card techpg-reveal">
-            <div className="techpg-brochure-content">
-              <h3 className="techpg-brochure-title">
-                <em>Technology & Engineering</em> Capability Brochure
-              </h3>
-              <p className="techpg-brochure-description">
-                Learn about our complete engineering workflow, technologies, development process, industries, and project delivery approach.
-              </p>
-              <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
-                className="techpg-btn techpg-btn-primary techpg-brochure-btn"
-              >
-                <span className="vlsipg-btn__label">Download Brochure</span>
-                <span className="vlsipg-btn__icon" aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <div className="techpg-brochure-visual">
-              <img src={technologiesBrochure} alt="VCTS Technology & Engineering Capability Brochure visual" decoding="async" />
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="techpg-faq-section" id="faq">
         <div className="container">
           <div className="techpg-sec-head techpg-split techpg-reveal">

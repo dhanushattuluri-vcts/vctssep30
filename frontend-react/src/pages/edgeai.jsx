@@ -1500,38 +1500,6 @@ export default function EdgeAI() {
       </section>
       {/* ============ END CTA SECTION ============ */}
 
-      {/* ============ PLAIN CARD SECTION ============ */}
-
-      <section className="embpg-plain-card-section">
-        <div className="container container-narrow mb-4">
-          <div className="embpg-section-head reveal center">
-            <h2 className="display-2">
-              Build with <span className="embpg-blue-highlight">Confidence</span>
-            </h2>
-          </div>
-        </div>
-        <div className="container container-narrow">
-          <div className="embpg-plain-horizontal-card reveal">
-            <div className="embpg-brochure-card-content">
-              <h3 className="embpg-brochure-card-heading">
-                <span style={{ whiteSpace: "nowrap" }}>Download our <span className="embpg-blue-highlight">Edge AI Engineering</span></span> Capability Brochure
-              </h3>
-              <p className="embpg-brochure-card-subtext">
-                Learn about our complete engineering workflow, technologies, development process, industries, and project delivery approach.
-              </p>
-              <a href="/brochure.pdf" download className="embpg-brochure-download-link">
-                <span className="vlsipg-btn__label">Download Brochure</span>
-                <span className="vlsipg-btn__icon" aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <div className="embpg-brochure-visual">
-              <img src={edasB} alt="Edge AI Engineering Capability Brochure visual" decoding="async" />
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* ============ END PLAIN CARD SECTION ============ */}
-
       {/* ============ FAQ SECTION ============ */}
 
       <section className="embpg-faq-section" id="faq">

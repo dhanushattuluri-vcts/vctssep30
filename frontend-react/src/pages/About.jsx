@@ -14,13 +14,15 @@ import {
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '../assets/css/About.css'
+import founderImage from '../assets/image/about/founder_portrait.jpg'
+import rajeshImage from '../assets/image/about/rajesh_portrait.jpg'
 import teamImage from '../assets/image/about/Curved image.jpeg'
 import heroImage from '../assets/image/about/hero_image.webp'
 import sectionThreeImage from '../assets/image/about/exec-bb0ffd4a-f6a0-462b-96be-c9c4fea60e89.webp'
 import missionImage from '../assets/image/about/purpose-mission-engineering-lab.webp'
 import visionImage from '../assets/image/about/purpose-vision-connected-city.webp'
-import galleryImg1 from '../assets/image/about/DSC01138.JPG'
-import galleryImg2 from '../assets/image/about/DSC01330.JPG'
+import galleryImg1 from '../assets/image/about/gallery_img1.jpg'
+import galleryImg2 from '../assets/image/about/gallery_img2.jpg'
 import galleryImg3 from '../assets/image/about/DSC01344.JPG'
 import galleryImg4 from '../assets/image/about/DSC01402.JPG'
 
@@ -52,6 +54,7 @@ const leaders = [
   {
     name: 'Venkata Rajesh',
     role: 'Head of PCB & Packaging Design',
+    image: rajeshImage,
     description:
       'Systems engineering professional with 22+ years of experience in PCB and package design, post-silicon validation, bring-up, application tuning, verification, and production sign-off. Experienced across processors, hardware, protocols, and interface technologies.',
   },
@@ -60,8 +63,8 @@ const leaders = [
 // Image and accessibility metadata used by the workplace gallery.
 
 const galleryItems = [
-  { image: galleryImg1, alt: 'Engineers working on electronic camera and system board' },
-  { image: galleryImg2, alt: 'Electronics testing and circuit inspection in laboratory' },
+  { image: galleryImg1, alt: 'VConnecTech engineering team group photo' },
+  { image: galleryImg2, alt: 'VConnecTech team members group photo' },
   { image: galleryImg3, alt: 'Hardware testing and circuit design workbench' },
   { image: galleryImg4, alt: 'Hardware engineering and system validation setup' },
 ]
@@ -512,12 +515,10 @@ export default function About({ setCurrentPage }) {
               </span>
             </div>
           </div>
-          {/* Reserved founder portrait area */}
+          {/* Founder portrait */}
 
           <figure className="about-founder-message-image">
-            <div className="about-portrait-placeholder" role="img" aria-label="Founder portrait placeholder">
-              <span>Founder portrait</span>
-            </div>
+            <img src={founderImage} alt="Srikanth Neelam - Founder & CEO" />
           </figure>
         </div>
       </section>
@@ -549,9 +550,13 @@ export default function About({ setCurrentPage }) {
                 </span>
               </div>
               <div className="about-leader-showcase-image">
-                <div className="about-portrait-placeholder" role="img" aria-label={`${leader.name} portrait placeholder`}>
-                  <span>Leadership portrait</span>
-                </div>
+                {leader.image ? (
+                  <img src={leader.image} alt={`${leader.name} - ${leader.role}`} />
+                ) : (
+                  <div className="about-portrait-placeholder" role="img" aria-label={`${leader.name} portrait placeholder`}>
+                    <span>Leadership portrait</span>
+                  </div>
+                )}
               </div>
             </article>
           ))}

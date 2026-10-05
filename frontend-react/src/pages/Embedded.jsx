@@ -1278,55 +1278,6 @@ export default function Embedded() {
       </section>
       {/* ============ END CTA SECTION ============ */}
 
-      {/* ============ PLAIN CARD SECTION ============ */}
-
-      <section className="embpg-plain-card-section">
-        <div className="container container-narrow mb-4">
-          <div className="embpg-section-head reveal center">
-            <h2 className="display-2">
-              <span className="embpg-blue-highlight">Build with Confidence</span>
-            </h2>
-          </div>
-        </div>
-        <div className="container container-narrow">
-          <div className="embpg-plain-horizontal-card reveal">
-            <div className="embpg-brochure-card-content">
-              <h3 className="embpg-brochure-card-heading">
-                <span style={{ whiteSpace: "nowrap" }}>Download our <span className="embpg-blue-highlight">Embedded Engineering</span></span> Capability Brochure
-              </h3>
-              <p className="embpg-brochure-card-subtext">
-                Learn about our complete engineering workflow, technologies, development process, industries, and project delivery approach.
-              </p>
-              <a href="/brochure.pdf" download className="embpg-brochure-download-link">
-                <span className="vlsipg-btn__label">Download Brochure</span>
-                <span className="vlsipg-btn__icon" aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <div className="embpg-brochure-visual">
-              <img src={EmbeddedImages.brochure} alt="Embedded Engineering Capability Brochure visual" decoding="async" />
-            </div>
-          </div>
-          <div className="embpg-plain-horizontal-card embpg-plain-horizontal-card--reversed reveal">
-            <div className="embpg-brochure-card-content">
-              <h3 className="embpg-brochure-card-heading">
-                Download our <span className="embpg-blue-highlight">System Solutions</span> Capability Brochure
-              </h3>
-              <p className="embpg-brochure-card-subtext">
-                Explore our system engineering capabilities, from hardware and firmware to connectivity, integration, testing, and production support.
-              </p>
-              <a href="/brochures/system-solutions.pdf" download="VConnectTech-System-Solutions.pdf" className="embpg-brochure-download-link" aria-label="Download System Solutions Capability Brochure (PDF)">
-                <span className="vlsipg-btn__label">Download Brochure</span>
-                <span className="vlsipg-btn__icon" aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <div className="embpg-brochure-visual">
-              <img src={EmbeddedImages.brochure} alt="Hardware platform for integrated system solutions" decoding="async" />
-            </div>
-          </div>
-        </div>
-      </section>
-      {/* ============ END PLAIN CARD SECTION ============ */}
-
       {/* ============ FAQ SECTION ============ */}
 
       <section className="embpg-faq-section" id="faq">

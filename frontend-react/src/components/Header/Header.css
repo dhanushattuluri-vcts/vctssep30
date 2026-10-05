@@ -295,6 +295,98 @@
   color: var(--header-blue);
 }
 
+/* =========================================================
+   Blog — Coming Soon treatment
+========================================================= */
+
+.blog-coming-soon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* The button inside inherits mega-index button styles; add blur on idle */
+.blog-coming-soon-btn {
+  filter: blur(2.5px);
+  opacity: 0.5;
+  pointer-events: auto;
+  transition: filter 200ms ease, opacity 200ms ease, color 160ms ease, background 160ms ease, border-color 160ms ease;
+  flex: 1;
+}
+
+.blog-coming-soon-wrapper:hover .blog-coming-soon-btn,
+.blog-coming-soon-wrapper:focus-within .blog-coming-soon-btn {
+  filter: blur(2.5px);
+  opacity: 0.5;
+}
+
+/* "Coming Soon" badge — hidden until hover */
+.blog-coming-soon-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--header-blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  z-index: 2;
+}
+
+.blog-coming-soon-wrapper:hover .blog-coming-soon-badge,
+.blog-coming-soon-wrapper:focus-within .blog-coming-soon-badge {
+  opacity: 1;
+}
+
+/* Blog detail panel — full-panel blur + Coming Soon overlay */
+
+.blog-detail-coming-soon-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.blog-detail-blurred {
+  filter: blur(3.5px);
+  opacity: 0.45;
+  user-select: none;
+  pointer-events: none;
+}
+
+.blog-detail-coming-soon-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 0;
+  pointer-events: none;
+}
+
+.blog-detail-coming-soon-text {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 22px;
+  border-radius: 30px;
+  background: var(--header-blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(22, 119, 210, 0.35);
+  text-transform: uppercase;
+}
+
+
 .mega-shell {
   position: absolute;
   top: 100%;
