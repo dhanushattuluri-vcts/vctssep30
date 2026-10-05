@@ -876,21 +876,32 @@ h2.section-title {
 .hackathon-page .hero {
   min-height: calc(100svh - var(--hackathon-header-height));
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   isolation: isolate;
-  padding: 140px 0 clamp(108px, 9vw, 150px);
+  padding: 0;
   background: #02070b;
   color: #fff;
 }
 
-/* Full-hero uniform dark overlay */
+/* A lighter, continuous shade behind the logos and all hero content. */
 .hackathon-page .hero::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: rgba(2, 7, 11, 0.58);
+  background: rgba(2, 7, 11, 0.38);
   pointer-events: none;
+}
+
+.hackathon-page .hero-content {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 28px 0 clamp(108px, 9vw, 150px);
 }
 
 .hackathon-page .hero::after {
@@ -949,22 +960,20 @@ h2.section-title {
   position: relative;
 }
 
-/* Preserve the supplied artwork; feather the backdrop instead of recoloring logos. */
-.hackathon-page .hero-logos {
-  position: absolute;
-  bottom: calc(100% + 16px);
-  left: 50%;
-  transform: translateX(-50%);
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.35fr) minmax(0, .8fr);
-  align-items: center;
-  gap: clamp(20px, 2.5vw, 32px);
-  width: min(100%, 620px);
+.hackathon-page .hero-logo-band {
+  position: relative;
+  z-index: 2;
+  padding: 24px 48px;
 }
 
-.hackathon-page .hero-logos::before {
-  display: none;
+/* Keep the five logos in their original colors and proportions. */
+.hackathon-page .hero-logos {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr) minmax(0, .7fr) minmax(0, 1.25fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(20px, 2.5vw, 32px);
+  width: min(100%, 1100px);
+  margin-inline: auto;
 }
 
 .hackathon-page .hero-logos img {
@@ -1214,8 +1223,30 @@ h2.section-title {
 @media (max-width: 980px) {
   .hackathon-page .hero {
     min-height: auto;
-    padding-top: 140px;
+  }
+
+  .hackathon-page .hero-content {
     padding-bottom: 112px;
+  }
+
+  .hackathon-page .hero-logos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: min(100%, 720px);
+    gap: 20px 28px;
+  }
+
+  .hackathon-page .hero-logos img {
+    grid-column: span 2;
+  }
+
+  .hackathon-page .hero-logos .hero-logo-silicon-setu {
+    justify-self: center;
+    width: 116px;
+  }
+
+  .hackathon-page .hero-logos .hero-logo-india-council,
+  .hackathon-page .hero-logos .hero-logo-sdg-club {
+    grid-column: span 3;
   }
 
   .hackathon-page .hero-inner {
@@ -1241,12 +1272,18 @@ h2.section-title {
 
 @media (max-width: 640px) {
 
-  /* Mobile hero — portrait image, taller section, deeper overlay for sky area */
+  /* Mobile hero: logos above the portrait and text, with the same full overlay. */
   .hackathon-page .hero {
     min-height: 100svh;
-    padding-top: 20px;
+  }
+
+  .hackathon-page .hero-content {
+    padding-top: 28px;
     padding-bottom: 100px;
-    align-items: flex-end;
+  }
+
+  .hackathon-page .hero-logo-band {
+    padding: 24px 18px;
   }
 
   /* Push the portrait image so the people are visible, not the empty ceiling */
@@ -1256,24 +1293,27 @@ h2.section-title {
   }
 
   .hackathon-page .hero-logos {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    transform: none;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-    gap: 12px 24px;
-    width: min(100%, 344px);
-    margin-bottom: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+    width: min(100%, 400px);
   }
 
-  .hackathon-page .hero-logos::before {
-    inset: -32px -72px;
+  .hackathon-page .hero-logos img {
+    grid-column: auto;
   }
 
   .hackathon-page .hero-logos .hero-logo-silicon-setu {
+    width: 108px;
+  }
+
+  .hackathon-page .hero-logos .hero-logo-india-council {
+    grid-column: auto;
+  }
+
+  .hackathon-page .hero-logos .hero-logo-sdg-club {
     grid-column: 1 / -1;
     justify-self: center;
-    width: 132px;
+    width: min(100%, 280px);
   }
 
   .hackathon-page .hero-inner {

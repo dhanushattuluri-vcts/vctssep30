@@ -38,6 +38,8 @@ import heroBgMobile from '../assets/image/Hackathon/hero-bg-mobile.png'
 import ieeeLogo from '../assets/image/Hackathon/IEEE.webp'
 import casLogo from '../assets/image/Hackathon/CAS_logo_nobckgrn.png'
 import siliconSetuLogo from '../assets/image/Hackathon/Silicon Setu.png'
+import indiaCouncilLogo from '../assets/image/Hackathon/ieee-india-council.svg'
+import sdgClubLogo from '../assets/image/Hackathon/ieee-ic-sdg-club.svg'
 import buildMainProductImage from '../assets/image/Hackathon/build-main-product-showcase.webp'
 import buildIdeaImage from '../assets/image/Hackathon/build-stage-idea.webp'
 import buildArchitectureImage from '../assets/image/Hackathon/build-stage-architecture.webp'
@@ -107,14 +109,23 @@ function useScrollReveal(threshold = 0.12, selector = '.reveal', activeClass = '
 // 1. HERO SECTION
 // ==========================================
 
-function HeroMain() {
+function HeroLogos() {
   return (
-    <div className="hero-main">
-      <div className="hero-logos" role="group" aria-label="IEEE, Circuits and Systems Society, and Silicon Setu">
+    <div className="hero-logo-band">
+      <div className="hero-logos" role="group" aria-label="IEEE, Circuits and Systems Society, Silicon Setu, IEEE India Council, and IEEE IC SDG Club">
         <img className="hero-logo-ieee" src={ieeeLogo} alt="IEEE" width="1050" height="319" loading="eager" decoding="async" />
         <img className="hero-logo-cas" src={casLogo} alt="CAS — IEEE Circuits and Systems Society" width="2172" height="724" loading="eager" decoding="async" />
         <img className="hero-logo-silicon-setu" src={siliconSetuLogo} alt="Silicon Setu — Knowledge Beyond Campus, an initiative of ENADU CSP Foundation" width="1450" height="1085" loading="eager" decoding="async" />
+        <img className="hero-logo-india-council" src={indiaCouncilLogo} alt="IEEE India Council" width="512" height="93" loading="eager" decoding="async" />
+        <img className="hero-logo-sdg-club" src={sdgClubLogo} alt="IEEE IC SDG Club — Sustainable Development Activities Committee" width="512" height="171" loading="eager" decoding="async" />
       </div>
+    </div>
+  )
+}
+
+function HeroMain() {
+  return (
+    <div className="hero-main">
       <p className="hero-event-name">VConnecTech <strong>Engineering</strong> <strong>Marathon</strong></p>
       <p className="hero-audience">Open to all degrees and disciplines.</p>
       <h1 className="hero-title">
@@ -185,12 +196,15 @@ function HeroSection() {
         <source media="(max-width: 640px)" srcSet={heroBgMobile} />
         <img src={heroBgDesktop} alt="" loading="eager" fetchPriority="high" decoding="async" />
       </picture>
-      <div className="wrap hero-inner">
-        <div className="hero-top">
-          <HeroMain />
+      <HeroLogos />
+      <div className="hero-content">
+        <div className="wrap hero-inner">
+          <div className="hero-top">
+            <HeroMain />
+          </div>
+          <HeroJourneyStages />
+          <HeroStats />
         </div>
-        <HeroJourneyStages />
-        <HeroStats />
       </div>
     </section>
   )

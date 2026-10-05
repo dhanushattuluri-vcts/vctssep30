@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="93" viewBox="0 0 512 93" role="img" aria-labelledby="title">
+  <title id="title">IEEE India Council</title>
+  <rect width="512" height="93" fill="#fff"/>
+  <g fill="#07688c">
+    <path d="M0 1 29 0 28 92 0 93Z"/>
+    <path d="M49 1 110 0 108 20 79 20 79 36 102 36 101 56 78 56 78 73 107 73 105 93 48 93Z"/>
+    <path d="M125 1 185 0 184 20 154 20 154 36 178 36 177 56 153 56 153 73 182 73 180 93 123 93Z"/>
+    <path d="M202 1 262 0 261 20 231 20 231 36 255 36 254 56 230 56 230 73 259 73 257 93 201 93Z"/>
+  </g>
+  <g fill="#00abe2" font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="298" y="47" font-size="47" textLength="214" lengthAdjust="spacingAndGlyphs">I N D I A</text>
+    <text x="298" y="92" font-size="46" textLength="214" lengthAdjust="spacingAndGlyphs">COUNCIL</text>
+  </g>
+</svg>

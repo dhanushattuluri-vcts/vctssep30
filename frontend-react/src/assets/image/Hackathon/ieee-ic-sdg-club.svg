@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="171" viewBox="0 0 512 171" role="img" aria-labelledby="title">
+  <title id="title">IEEE IC SDG Club — Sustainable Development Activities Committee</title>
+  <defs>
+    <radialGradient id="background" cx="50%" cy="50%" r="78%">
+      <stop stop-color="#052e53"/>
+      <stop offset="1" stop-color="#001b36"/>
+    </radialGradient>
+    <clipPath id="stripe"><rect x="16" y="92" width="479" height="11" rx="5.5"/></clipPath>
+  </defs>
+  <rect width="512" height="171" fill="url(#background)"/>
+  <text x="26" y="73" fill="#fff" stroke="#001020" stroke-width="2" paint-order="stroke" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="52" textLength="460" lengthAdjust="spacingAndGlyphs">IEEE IC SDG CLUB</text>
+  <g clip-path="url(#stripe)">
+    <path fill="#e5243b" d="M16 92h28.2v11H16z"/>
+    <path fill="#dda63a" d="M44.2 92h28.2v11H44.2z"/>
+    <path fill="#4c9f38" d="M72.4 92h28.2v11H72.4z"/>
+    <path fill="#c5192d" d="M100.6 92h28.2v11h-28.2z"/>
+    <path fill="#ff3a21" d="M128.8 92H157v11h-28.2z"/>
+    <path fill="#26bde2" d="M157 92h28.2v11H157z"/>
+    <path fill="#fcc30b" d="M185.2 92h28.2v11h-28.2z"/>
+    <path fill="#a21942" d="M213.4 92h28.2v11h-28.2z"/>
+    <path fill="#fd6925" d="M241.6 92h28.2v11h-28.2z"/>
+    <path fill="#dd1367" d="M269.8 92H298v11h-28.2z"/>
+    <path fill="#fd9d24" d="M298 92h28.2v11H298z"/>
+    <path fill="#bf8b2e" d="M326.2 92h28.2v11h-28.2z"/>
+    <path fill="#3f7e44" d="M354.4 92h28.2v11h-28.2z"/>
+    <path fill="#0a97d9" d="M382.6 92h28.2v11h-28.2z"/>
+    <path fill="#56c02b" d="M410.8 92H439v11h-28.2z"/>
+    <path fill="#00689d" d="M439 92h28.2v11H439z"/>
+    <path fill="#19486a" d="M467.2 92H495v11h-27.8z"/>
+  </g>
+  <text x="19" y="133" fill="#fff" stroke="#001020" stroke-width="1" paint-order="stroke" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" textLength="474" lengthAdjust="spacingAndGlyphs">Sustainable Development Activities Committee</text>
+</svg>

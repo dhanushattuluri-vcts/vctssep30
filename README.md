@@ -1,5 +1,16 @@
 # VCTS
 
+To keep the local website and form running after closing VS Code, use the
+[Linux background-service setup](deploy/local/README.md). Once installed, open
+**http://127.0.0.1:8080/contact**. The computer must remain on and awake.
+Run `python3 scripts/local-site.py status` to check both services, or
+`python3 scripts/local-site.py update` after changing the site.
+
+For production hosting, follow the [GoDaddy cPanel deployment guide](deploy/godaddy/README.md).
+Build the upload archive with `python3 scripts/build-godaddy.py`. The package runs
+the contact API on hosting PHP and sends queued emails through cPanel Cron Jobs,
+independently of VS Code. See [backend form documentation](backend-laravel/ENQUIRIES.md)
+for local development and API behavior.
 
 
 ## Getting started

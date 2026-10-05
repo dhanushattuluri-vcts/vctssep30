@@ -155,6 +155,8 @@ export default function Contact() {
       }
 
       formElement.reset()
+      setPhoneValue('')
+      setPhoneCountry(countries[0])
       setSubmissionStatus({ type: 'success', message: 'Thank you! Your enquiry has been received.' })
     } catch (error) {
       setSubmissionStatus({

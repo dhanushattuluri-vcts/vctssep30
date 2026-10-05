@@ -1,0 +1,23 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Keep private files inaccessible even if they are uploaded here by mistake.
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+RewriteRule ^(?:vcts-backend|backend-laravel|vendor|storage|bootstrap|config|database|routes)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:artisan|composer\.(?:json|lock)|.*\.(?:sqlite|sql|log|zip))$ - [F,L,NC]
+
+# The built React app calls this same-origin API; no Vite proxy is needed.
+RewriteRule ^api(?:/|$) index.php [L]
+RewriteRule ^up/?$ index.php [L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Missing assets must return 404, not a successful HTML page.
+RewriteRule ^(?:assets|brochures)/ - [R=404,L]
+
+# Support direct navigation and refresh on React pages such as /contact.
+RewriteRule ^ index.html [L]
