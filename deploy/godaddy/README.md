@@ -86,7 +86,7 @@ In the private `vcts-backend` folder, copy `.env.example` to `.env`, then edit:
   `DB_HOST=localhost` is the normal same-account configuration.
 - `MAIL_FROM_ADDRESS`: a sender mailbox on a domain you control.
 - `ENQUIRY_RECIPIENT`: the inbox for enquiry notifications; the existing recipient
-  `dhanush.attuluri@vconnectech.in` is preserved.
+  `admin@vconnectech.in` is preserved.
 
 Leave `APP_KEY` blank for the first installation; setup generates it on the server.
 Keep `APP_ENV=production`, `APP_DEBUG=false`, `QUEUE_CONNECTION=database`,

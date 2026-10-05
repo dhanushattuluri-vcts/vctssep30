@@ -38,7 +38,7 @@ DB_DATABASE=database/database.sqlite
 SESSION_DRIVER=file
 CACHE_STORE=file
 QUEUE_CONNECTION=database
-ENQUIRY_RECIPIENT=dhanush.attuluri@vconnectech.in
+ENQUIRY_RECIPIENT=admin@vconnectech.in
 ```
 
 From `backend-laravel`, run `php artisan migrate` to create any missing tables,
@@ -111,7 +111,7 @@ MAIL_PASSWORD="your-gmail-app-password"
 MAIL_FROM_ADDRESS=yogeswarreddy.meda@vconnectech.in
 MAIL_FROM_NAME="VConnecTech Systems"
 MAIL_TIMEOUT=30
-ENQUIRY_RECIPIENT=dhanush.attuluri@vconnectech.in
+ENQUIRY_RECIPIENT=admin@vconnectech.in
 ```
 
 `ENQUIRY_RECIPIENT` is the inbox that receives enquiries and replies to thank-you
