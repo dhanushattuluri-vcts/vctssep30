@@ -7,7 +7,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react'
-import { X, ArrowRight, Trophy } from 'lucide-react'
+import { X, ArrowRight, Calendar, Trophy } from 'lucide-react'
 import './NotificationPopup.css'
 
 /**
@@ -132,7 +132,7 @@ export default function NotificationPopup({ currentPage, setCurrentPage }) {
               <strong><span aria-hidden="true">🎉</span> DPR results announced.</strong> Submissions are closed.
             </p>
             <div id="notification-encouragement" className="notification-encouragement">
-              <h4><span aria-hidden="true">📅</span> Upcoming</h4>
+              <h4><Calendar size={16} aria-hidden="true" /> Upcoming</h4>
               <p><strong>Virtual project PPT:</strong> December 4<br />
                 <strong>Shortlisted projects:</strong> December 5<br />
                 <strong>Implementation:</strong> December 6 – January 4<br />
