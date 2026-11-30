@@ -10,11 +10,6 @@
   background: var(--som-white);
 }
 
-.pm-desktop .pm-desktop-cta-art {
-  display: block;
-  height: auto;
-}
-
 .pm-desktop-spec-note {
   margin: 0;
   padding: 1rem 1.75rem;
@@ -25,17 +20,22 @@
 }
 
 .pm-desktop .pm-desktop-cta {
-  background-image: url('../image/PMODULE/PMherosecBackground.png');
-  background-size: cover;
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  align-items: stretch;
+  aspect-ratio: auto;
+  padding: 0;
+  background: linear-gradient(135deg, var(--som-white), var(--som-off-white));
 }
 
-.pm-desktop .pm-desktop-cta-art {
-  position: absolute;
-  right: 3%;
-  top: 50%;
-  width: 48%;
-  transform: translateY(-50%);
-  pointer-events: none;
+.pm-desktop-cta .som-cta-content {
+  align-self: center;
+  width: auto;
+  padding: clamp(2rem, 4vw, 3rem);
+}
+
+.pm-desktop-cta .pm-cta-image {
+  aspect-ratio: 3 / 2;
 }
 
 .pm-desktop .som-btn-primary:focus-visible,

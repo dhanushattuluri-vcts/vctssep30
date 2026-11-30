@@ -37,6 +37,8 @@ import applicationSoCImage from '../assets/image/PMODULE/application-soc.webp';
 import applicationIndustrialImage from '../assets/image/PMODULE/application-industrial.webp';
 import applicationEdgeAIImage from '../assets/image/PMODULE/application-edgeai.webp';
 import applicationDigitalImage from '../assets/image/PMODULE/application-digital.webp';
+import integrationBannerDesktop from '../assets/image/PMODULE/integration-banner-desktop.webp';
+import integrationBannerMobile from '../assets/image/PMODULE/integration-banner-mobile.webp';
 import ProductSpecificationPanels from '../components/ProductSpecificationPanels.jsx';
 import '../assets/css/SOM.css';
 import '../assets/css/PowerModule.css';
@@ -783,7 +785,9 @@ function PowerModuleDesktop() {
                 <a href="/contact" className="som-btn-primary">Contact Us</a>
               </div>
             </div>
-            <img className="pm-desktop-cta-art" src={heroModuleImage} alt="" loading="lazy" decoding="async" width="1448" height="1086" />
+            <div className="pm-cta-image">
+              <img src={integrationBannerDesktop} alt="" loading="lazy" decoding="async" width="1440" height="960" />
+            </div>
           </div>
         </div>
       </section>
@@ -966,6 +970,10 @@ export default function PowerModule() {
           <section className="pm-cta-section" aria-labelledby="pm-cta-heading">
             <div className="pm-container">
               <div className="pm-cta-card pm-reveal">
+                <picture className="pm-cta-image">
+                  <source media="(min-width: 768px)" srcSet={integrationBannerDesktop} />
+                  <img src={integrationBannerMobile} alt="" loading="lazy" decoding="async" width="960" height="640" />
+                </picture>
                 <div className="pm-cta-content">
                   <h2 id="pm-cta-heading" className="pm-cta-heading">Plan Your Integration</h2>
                   <p className="pm-cta-desc">Get the module datasheet or discuss design, validation, and customization with our engineering team.</p>
@@ -973,9 +981,6 @@ export default function PowerModule() {
                     <DatasheetButton />
                     <a href="/contact" className="pm-btn-secondary">Contact Us</a>
                   </div>
-                </div>
-                <div className="pm-cta-image">
-                  <img src={heroModuleImage} alt="" loading="lazy" decoding="async" width="1448" height="1086" />
                 </div>
               </div>
             </div>

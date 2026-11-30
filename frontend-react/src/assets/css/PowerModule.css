@@ -1019,21 +1019,15 @@
 }
 
 .pm-cta-card {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 3rem;
-  align-items: center;
-  background: radial-gradient(ellipse at 85% 55%, var(--pm-bg-light), var(--pm-white) 65%);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--pm-white), var(--pm-bg-light));
   border: 1px solid var(--pm-border);
   border-radius: 18px;
-  padding: clamp(2.5rem, 4vw, 3.5rem);
   box-shadow: 0 4px 24px rgba(11, 31, 74, 0.06);
 }
 
 .pm-cta-content {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
 }
 
 .pm-cta-heading {
@@ -1061,15 +1055,19 @@
 }
 
 .pm-cta-image {
-  width: clamp(200px, 27vw, 400px);
-  max-width: 100%;
-  justify-self: center;
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 2;
+  background: var(--pm-bg-light);
 }
 
 .pm-cta-image img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ═══════════════════════════════════════════
@@ -1295,10 +1293,6 @@ body:has(.pm-dialog[open]) { overflow: hidden; }
   .pm-performance-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .pm-cta-card {
-    grid-template-columns: 1fr auto;
-  }
 }
 
 /* ═══════════════════════════════════════════
@@ -1415,12 +1409,8 @@ body:has(.pm-dialog[open]) { overflow: hidden; }
   .pm-faq-section { padding: 4rem 0; }
 
   /* CTA */
-  .pm-cta-section { padding: 3.5rem 0; }
-  .pm-cta-card {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  .pm-cta-image { display: none; }
+  .pm-cta-section { padding: 3.5rem 0 6rem; }
+  .pm-cta-image { aspect-ratio: 2 / 1; }
 
   .pm-cta-actions {
     flex-direction: column;
