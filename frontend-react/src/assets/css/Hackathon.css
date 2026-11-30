@@ -1,3 +1,5 @@
+/* Keep page tokens and element defaults local: lazy route styles remain loaded after navigation. */
+
 /*
  * Hackathon Page Styles
  *
@@ -9,7 +11,7 @@
    GLOBAL STYLES, VARIABLES & UTILITIES
    ========================================== */
 
-:root {
+.hackathon-page {
   --paper: #F8FBFF;
   --paper-raised: #FFFFFF;
   --ink: #061D46;
@@ -21,17 +23,17 @@
   --line-strong: #9BB7D8;
 }
 
-* {
+:where(.hackathon-page) * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html {
+html:has(.hackathon-page) {
   scroll-behavior: smooth;
 }
 
-body {
+.hackathon-page {
   background-color: var(--paper);
   background-image:
     radial-gradient(circle at 4% 4%, rgba(100, 169, 255, .34), transparent 30%),
@@ -48,6 +50,11 @@ body {
   --section-surface: #ffffff;
   --section-tint: #eef5ff;
   --section-tint-soft: #f5f9ff;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
   padding-top: var(--hackathon-header-height);
   color: var(--ink);
   font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -56,13 +63,13 @@ body {
     linear-gradient(180deg, #FFFFFF 0%, #F7FBFF 100%);
 }
 
-img,
-svg {
+:where(.hackathon-page) img,
+:where(.hackathon-page) svg {
   display: block;
   max-width: 100%;
 }
 
-a {
+:where(.hackathon-page) a {
   color: inherit;
   text-decoration: none;
 }
@@ -71,9 +78,9 @@ a {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
-h1,
-h2,
-h3 {
+:where(.hackathon-page) h1,
+:where(.hackathon-page) h2,
+:where(.hackathon-page) h3 {
   font-family: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: 0;
@@ -99,18 +106,18 @@ h3 {
   }
 }
 
-::selection {
+:where(.hackathon-page) ::selection {
   background: var(--amber);
   color: var(--ink);
 }
 
-:focus-visible {
+:where(.hackathon-page) :focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  :where(.hackathon-page) * {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
@@ -118,7 +125,7 @@ h3 {
   }
 }
 
-section[id] {
+:where(.hackathon-page) section[id] {
   scroll-margin-top: 76px;
 }
 
@@ -151,7 +158,7 @@ section[id] {
 
 /* Section scaffolding */
 
-section {
+:where(.hackathon-page) section {
   padding: 96px 0;
   position: relative;
 }
@@ -216,16 +223,16 @@ section {
 
 /* Base Headings & Typography System */
 
-h1,
-h2,
-h3 {
+:where(.hackathon-page) h1,
+:where(.hackathon-page) h2,
+:where(.hackathon-page) h3 {
   font-family: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.08;
 }
 
-h2.section-title {
+:where(.hackathon-page) h2.section-title {
   font-size: clamp(38px, 5.5vw, 56px);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -874,6 +881,9 @@ h2.section-title {
 /* Engineering Marathon hero */
 
 .hackathon-page .hero {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
   min-height: calc(100svh - var(--hackathon-header-height));
   display: flex;
   flex-direction: column;
@@ -1008,7 +1018,8 @@ h2.section-title {
 
 /* "Marathon" — the focal word: larger, vivid blue, pulsing glow */
 .hero-event-name strong:last-of-type {
-  font-size: 1.25em;                /* 25% bigger than sibling text */
+  font-size: 1.25em;
+  /* 25% bigger than sibling text */
   font-weight: 800;
   letter-spacing: .04em;
   background: linear-gradient(120deg, #2196f3 0%, #42a5f5 45%, #0d8ff5 100%);
@@ -1017,16 +1028,22 @@ h2.section-title {
   -webkit-text-fill-color: transparent;
   text-shadow: none;
   filter:
-    drop-shadow(0 0 10px rgba(33, 150, 243, .60))
-    drop-shadow(0 2px 6px rgba(0, 0, 0, .50));
+    drop-shadow(0 0 10px rgba(33, 150, 243, .60)) drop-shadow(0 2px 6px rgba(0, 0, 0, .50));
   animation:
     hero-fade-up .65s cubic-bezier(.16, 1, .3, 1) both,
     marathon-glow 2.8s 1s ease-in-out infinite;
 }
 
 @keyframes marathon-glow {
-  0%, 100% { filter: drop-shadow(0 0 8px  rgba(33, 150, 243, .55)) drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
-     50%    { filter: drop-shadow(0 0 20px rgba(33, 150, 243, .90)) drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(33, 150, 243, .55)) drop-shadow(0 2px 6px rgba(0, 0, 0, .5));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 20px rgba(33, 150, 243, .90)) drop-shadow(0 2px 6px rgba(0, 0, 0, .5));
+  }
 }
 
 /* ── Subtitle ── */
@@ -1042,7 +1059,8 @@ h2.section-title {
 
 /* ── H1 — "One Problem. One Team. Real Impact." ── */
 .hackathon-page .hero h1 {
-  display: block;             /* flex was breaking text-align: center */
+  display: block;
+  /* flex was breaking text-align: center */
   max-width: 860px;
   margin: clamp(30px, 4vh, 48px) auto 0;
   color: #fff;
@@ -1054,14 +1072,22 @@ h2.section-title {
   text-shadow: 0 3px 22px rgba(0, 0, 0, .68);
 }
 
-.hackathon-page .hero h1 > span {
+.hackathon-page .hero h1>span {
   display: block;
   animation: hackathon-hero-line-reveal .78s cubic-bezier(.16, 1, .3, 1) both;
 }
 
-.hackathon-page .hero h1 > span:nth-child(1) { animation-delay: .14s; }
-.hackathon-page .hero h1 > span:nth-child(2) { animation-delay: .24s; }
-.hackathon-page .hero h1 > span:nth-child(3) { animation-delay: .34s; }
+.hackathon-page .hero h1>span:nth-child(1) {
+  animation-delay: .14s;
+}
+
+.hackathon-page .hero h1>span:nth-child(2) {
+  animation-delay: .24s;
+}
+
+.hackathon-page .hero h1>span:nth-child(3) {
+  animation-delay: .34s;
+}
 
 .hero-impact-line {
   color: #0b7bf0;
@@ -2360,12 +2386,6 @@ h2.section-title {
   box-shadow: 0 0 18px rgba(8, 127, 235, 0.45);
 }
 
-.j-step.final .j-num {
-  background: var(--green);
-  border-color: var(--green);
-  color: #fff;
-}
-
 .j-body {
   padding-top: 3px;
 }
@@ -2390,6 +2410,48 @@ h2.section-title {
 .j-step.active .j-body h3 {
   color: #087FEB;
   font-weight: 700;
+}
+
+.journey-phase-status {
+  display: inline-block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #57739a;
+}
+
+.phase-completed .journey-phase-status { color: #25704c; }
+.phase-current .journey-phase-status { color: #0868e8; }
+
+.j-step.phase-completed .j-num,
+.journey-map-marker.phase-completed {
+  background: #edf7f1;
+  border-color: #99c4ac;
+  color: #25704c;
+  box-shadow: none;
+}
+
+.j-step.phase-current .j-num {
+  background: #0868e8;
+  border-color: #0868e8;
+  color: #fff;
+  box-shadow: 0 0 0 4px #e0efff;
+}
+
+.j-step.phase-current .j-body h3 { color: #0868e8; }
+
+.j-step.phase-upcoming:not(.active) .j-num {
+  border-color: #b4c6dc;
+  color: #57739a;
+}
+
+/* Highlight only the upcoming label for the next presentation. */
+.j-step.step-highlight .journey-phase-status {
+  color: #b45309;
+  text-shadow: 0 0 6px rgba(245, 158, 11, 0.5), 0 0 12px rgba(245, 158, 11, 0.25);
 }
 
 .journey-visual {
@@ -2498,6 +2560,26 @@ h2.section-title {
   border-color: #ffffff !important;
   box-shadow: 0 0 22px rgba(0, 210, 255, 0.85) !important;
   z-index: 10 !important;
+}
+
+/* Keep explicitly green markers consistent with completed stages. */
+.j-step.marker-green .j-num,
+.j-step.marker-green.phase-upcoming .j-num,
+.journey-map-marker.marker-green {
+  background: #edf7f1;
+  border-color: #99c4ac;
+  color: #25704c;
+  box-shadow: none;
+}
+
+.journey-map-marker.marker-green.active {
+  background: #edf7f1 !important;
+  border-color: #99c4ac !important;
+  box-shadow: 0 0 22px rgba(37, 112, 76, 0.35) !important;
+}
+
+.journey-map-marker.marker-green .journey-marker-ring {
+  border-color: #25704c;
 }
 
 .journey-marker-ring {
@@ -2831,7 +2913,7 @@ h2.section-title {
    9. PROGRAM TIMELINE
    ========================================== */
 
-:root {
+.hackathon-page {
   --roadmap-navy: #071d49;
   --roadmap-blue: #2858e6;
   --roadmap-blue-light: #4f82e7;
@@ -4656,6 +4738,95 @@ h2.section-title {
   padding: clamp(36px, 4.5vw, 64px);
 }
 
+.hackathon-page .register-terms {
+  margin: 20px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.hackathon-page .register-terms-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hackathon-page .register-terms-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hackathon-page .marathon-terms-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(760px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d6e4f7;
+  border-radius: 18px;
+  background: #fff;
+  color: #071b3d;
+  box-shadow: 0 24px 80px rgba(5, 20, 53, .3);
+}
+
+.hackathon-page .marathon-terms-dialog::backdrop {
+  background: rgba(5, 20, 53, .65);
+}
+
+.hackathon-page .marathon-terms-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #d6e4f7;
+  background: #fff;
+}
+
+.hackathon-page .marathon-terms-header h2 {
+  margin: 0;
+  font-size: clamp(20px, 4vw, 28px);
+  line-height: 1.25;
+}
+
+.hackathon-page .marathon-terms-close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #edf5ff;
+  color: #071b3d;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.hackathon-page .marathon-terms-list {
+  margin: 0;
+  padding: 24px 28px 28px 44px;
+  list-style: disc;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.hackathon-page .marathon-terms-list li + li { margin-top: 16px; }
+
+.hackathon-page .register-terms-trigger:focus-visible,
+.hackathon-page .marathon-terms-close:focus-visible {
+  outline: 2px solid #087feb;
+  outline-offset: 4px;
+}
+
 .register-glow-top {
   position: absolute;
   top: -120px;
@@ -4692,6 +4863,43 @@ h2.section-title {
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+}
+
+.register-status-card {
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid #d6e4f5;
+  border-radius: 24px;
+  background: #f5f9ff;
+  color: #57739a;
+  line-height: 1.6;
+}
+
+.register-status-card > svg {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 20px;
+  color: #0868e8;
+}
+
+.register-status-card .register-status-label {
+  color: #1550b8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.register-status-card h3 {
+  margin: 8px 0;
+  color: #061d46;
+  font-size: clamp(21px, 2.2vw, 28px);
+  line-height: 1.25;
+}
+
+.register-status-card .register-status-date {
+  margin-bottom: 16px;
+  color: #1550b8;
+  font-weight: 700;
 }
 
 .register-kicker {
@@ -4905,16 +5113,47 @@ h2.section-title {
 
 @media (max-width: 980px) {
   .register-inner-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
 
   .register-qr-col {
     order: -1;
+    min-width: 0;
+    width: 100%;
   }
 }
 
 @media (max-width: 520px) {
+  .hackathon-page .register-card-hero {
+    padding: 28px 20px;
+  }
+
+  .hackathon-page .register-qr-card {
+    width: min(100%, 280px);
+    min-width: 0;
+    padding: 18px 16px 16px;
+    margin-inline: auto;
+  }
+
+  .hackathon-page .qr-img-wrapper {
+    width: min(100%, 220px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .hackathon-page .qr-img-wrapper img {
+    width: 158.333333%;
+    height: 158.333333%;
+  }
+
+  .hackathon-page .qr-label-pill {
+    max-width: 100%;
+    padding: 8px 12px;
+    font-size: clamp(9px, 2.5vw, 12px);
+    white-space: nowrap;
+  }
+
   .register-highlights-grid {
     grid-template-columns: 1fr;
   }
@@ -5774,4 +6013,8 @@ h2.section-title {
     transform: none !important;
     transition: none;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.hackathon-page) { scroll-behavior: auto; }
 }

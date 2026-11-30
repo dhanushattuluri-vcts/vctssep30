@@ -6,6 +6,9 @@
  */
 
 import logo from '../../assets/image/header_footer_img/footer_logo.webp';
+import isoLogo from '../../assets/image/header_footer_img/iso_logo.png';
+import msmeLogo from '../../assets/image/header_footer_img/msme_logo.png';
+import startupIndiaLogo from '../../assets/image/header_footer_img/startup_india_logo.png';
 import './Footer.css';
 
 /**
@@ -154,24 +157,53 @@ export default function Footer({ setCurrentPage }) {
                 </a>
               </li>
             </ul>
+
+            <div className="footer-sub-section">
+              <h4 className="footer-sub-title">Internal Portal</h4>
+              <ul className="links-list">
+                <li>
+                  <a
+                    href="https://vconnectechsystems.com/purchase_management_portal/public/login"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    PMS <span className="chevron">&gt;</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
           </nav>
 
-          {/* Industries served by the company */}
+          {/* Product navigation and industries */}
 
-          <nav className="footer-column" aria-label="Industries">
-            <h3 className="column-title">
-              <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-              Industries
-            </h3>
-            <ul className="links-list">
-              <li><a href="#">Automotive <span className="chevron">&gt;</span></a></li>
-              <li><a href="#">Healthcare <span className="chevron">&gt;</span></a></li>
-              <li><a href="#">Industrial <span className="chevron">&gt;</span></a></li>
-              <li><a href="#">Consumer Electronics <span className="chevron">&gt;</span></a></li>
-              <li><a href="#">Communication <span className="chevron">&gt;</span></a></li>
-              <li><a href="#">Aerospace & Defense <span className="chevron">&gt;</span></a></li>
-            </ul>
-          </nav>
+          <div className="footer-column footer-column-group">
+            <nav aria-label="Products">
+              <h3 className="column-title">
+                <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" /></svg>
+                Products
+              </h3>
+              <ul className="links-list">
+                <li><a href="/som" onClick={(event) => navigatePage(event, 'som')}>SOM <span className="chevron">&gt;</span></a></li>
+                <li><a href="/power-module" onClick={(event) => navigatePage(event, 'power-module')}>Power Module <span className="chevron">&gt;</span></a></li>
+              </ul>
+            </nav>
+
+            <nav aria-label="Industries">
+              <h3 className="column-title">
+                <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                Industries
+              </h3>
+              <ul className="links-list">
+                <li><a href="#">Automotive <span className="chevron">&gt;</span></a></li>
+                <li><a href="#">Healthcare <span className="chevron">&gt;</span></a></li>
+                <li><a href="#">Industrial <span className="chevron">&gt;</span></a></li>
+                <li><a href="#">Consumer Electronics <span className="chevron">&gt;</span></a></li>
+                <li><a href="#">Communication <span className="chevron">&gt;</span></a></li>
+                <li><a href="#">Aerospace & Defense <span className="chevron">&gt;</span></a></li>
+              </ul>
+            </nav>
+
+          </div>
 
           {/* Direct contact information */}
 
@@ -190,18 +222,19 @@ export default function Footer({ setCurrentPage }) {
                 <a href="tel:+917032305762">+91 7032305762</a>
               </li>
             </ul>
+
+            <div className="footer-cert-logos" aria-label="Accreditations and Certifications">
+              <img src={isoLogo} alt="ISO Certified" className="footer-cert-img" />
+              <img src={msmeLogo} alt="MSME Registered" className="footer-cert-img" />
+              <img src={startupIndiaLogo} alt="Startup India" className="footer-cert-img" />
+            </div>
           </address>
         </div>
 
         {/* Legal information and policy links */}
 
         <div className="footer-bottom">
-          <p>&copy; 2026 VConnect Tech Systems Pvt. Ltd. All Rights Reserved.</p>
-          <div className="footer-bottom-links">
-            <a href="#">Privacy Policy</a>
-            <span>|</span>
-            <a href="#">Terms of Use</a>
-          </div>
+          <p>&copy; 2026 VConnecTech Systems Pvt. Ltd. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

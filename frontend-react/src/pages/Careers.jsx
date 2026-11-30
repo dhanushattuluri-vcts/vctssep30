@@ -53,27 +53,25 @@ const lifeTiles = [
 
 /** Renders the compact career-path selector used inside this page. */
 
-function CareerPathSelector({ onStudentsApply, onProfessionalsApply }) {
+function CareerPathSelector() {
   return (
     <div className="careers-path-selector">
       <div className="careers-path-prompt">
         <span>Choose your path</span>
         <p>Where would you like to begin your journey with VConnectech?</p>
       </div>
-      <nav className="careers-path-options" aria-label="Career paths">
-        <a className="careers-path-option" href="/careers/students" onClick={onStudentsApply}>
+      <div className="careers-path-options">
+        <div className="careers-path-option">
           <span className="careers-path-number">01</span>
           <span className="careers-path-icon"><GraduationCap aria-hidden="true" /></span>
           <span className="careers-path-label">Students &amp; Graduates</span>
-          <span className="careers-path-cta">Apply now <ArrowRight aria-hidden="true" /></span>
-        </a>
-        <a className="careers-path-option" href="/careers/experienced" onClick={onProfessionalsApply}>
+        </div>
+        <div className="careers-path-option">
           <span className="careers-path-number">02</span>
           <span className="careers-path-icon"><BriefcaseBusiness aria-hidden="true" /></span>
           <span className="careers-path-label">Experienced Professionals</span>
-          <span className="careers-path-cta">Apply now <ArrowRight aria-hidden="true" /></span>
-        </a>
-      </nav>
+        </div>
+      </div>
     </div>
   )
 }
@@ -309,10 +307,7 @@ export default function Careers({ setCurrentPage }) {
         </div>
 
         <div className="careers-shell">
-          <CareerPathSelector
-            onStudentsApply={(event) => navigateToCareerPath(event, 'career-students')}
-            onProfessionalsApply={(event) => navigateToCareerPath(event, 'career-experienced')}
-          />
+          <CareerPathSelector />
         </div>
       </section>
 

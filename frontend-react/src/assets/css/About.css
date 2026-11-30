@@ -2531,11 +2531,11 @@
   margin: 6px 0 4px;
   color: var(--about-navy);
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(17px, 1.25vw, 20px);
+  font-size: clamp(15px, 1.15vw, 19px);
   font-weight: 700;
   letter-spacing: -.02em;
   line-height: 1.25;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .about-who-capability p {

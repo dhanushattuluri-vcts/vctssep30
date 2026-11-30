@@ -9,7 +9,6 @@ import '../assets/css/Home.css'
 import { useEffect } from 'react'
 import { ArrowRight } from 'lucide-react'
 import heroImage from '../assets/image/Home/home-hero-hardware.webp'
-import heroMobileImage from '../assets/image/Home/home-hero-hardware-mobile.webp'
 import valueSectionImage from '../assets/image/Home/home-section-01.webp'
 import capabilityVlsiImage from '../assets/image/Home/capability-vlsi-wafer-fabrication.webp'
 import capabilityEmbeddedImage from '../assets/image/Home/capability-embedded-systems-board.webp'
@@ -93,7 +92,6 @@ export default function Home({ setCurrentPage }) {
           </div>
           <div className="home-hero-art" aria-hidden="true">
             <picture>
-              <source media="(max-width: 1100px)" srcSet={heroMobileImage} />
               <img src={heroImage} alt="" loading="eager" decoding="async" fetchPriority="high" draggable="false" />
             </picture>
           </div>

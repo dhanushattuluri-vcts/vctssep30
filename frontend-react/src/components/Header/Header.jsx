@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './Header.css';
 import logo from '../../assets/image/header_footer_img/header_logo.webp';
+import newBadge from '../../assets/image/header_footer_img/new-badge.webp';
 
 // Primary engineering destinations displayed in desktop and mobile menus.
 
@@ -38,6 +39,29 @@ const services = [
     title: 'Intelligence at the Edge',
     description: 'Optimized AI solutions spanning model development, hardware acceleration, and edge deployment.',
     cta: 'Explore Edge AI Engineering',
+  },
+];
+
+// Product entries displayed in the Products section of the mega menu.
+
+const products = [
+  {
+    page: 'som',
+    href: '/som',
+    label: 'SOM',
+    eyebrow: 'SYSTEM ON MODULE',
+    title: 'System on Module (SOM)',
+    description: 'Compact, production-ready compute modules integrating processor, memory, and connectivity for embedded and edge applications.',
+    cta: 'Explore SOM',
+  },
+  {
+    page: 'power-module',
+    href: '/power-module',
+    label: 'Power Module',
+    eyebrow: 'POWER MODULE',
+    title: 'Power Module',
+    description: 'Power the next generation of intelligent devices with modular power solutions for voltage conversion, regulation, and distribution across embedded and industrial systems.',
+    cta: 'Explore Power Module',
   },
 ];
 
@@ -91,6 +115,8 @@ export default function Header({ currentPage, setCurrentPage }) {
         setActiveCategory('services');
       } else if (currentPage === 'technologies') {
         setActiveCategory('technologies');
+      } else if (products.some((p) => p.page === currentPage)) {
+        setActiveCategory('products');
       }
       setCompanyOpen(false);
       setMegaOpen(true);
@@ -170,7 +196,7 @@ export default function Header({ currentPage, setCurrentPage }) {
     setMobileSection((openSection) => (openSection === section ? null : section));
   };
 
-  const whatWeDoActive = ['vlsi', 'embedded', 'edgeai', 'technologies'].includes(currentPage);
+  const whatWeDoActive = ['vlsi', 'embedded', 'edgeai', 'technologies'].includes(currentPage) || products.some((product) => product.page === currentPage);
   const careersActive = currentPage === 'careers' || currentPage.startsWith('career-');
   const companyActive = currentPage === 'about' || careersActive;
   return (
@@ -183,19 +209,6 @@ export default function Header({ currentPage, setCurrentPage }) {
         if (!event.currentTarget.contains(event.relatedTarget)) closeMenusWithDelay();
       }}
     >
-      <div className="header-certification" aria-label="VConnecTech Systems Private Limited is ISO 9001:2015 (Quality management system certified).">
-        <div className="header-certification-track" aria-hidden="true">
-          <div className="header-certification-group">
-            <span>VConnecTech Systems Private Limited is ISO 9001:2015 (Quality management system certified)</span>
-            <span>VConnecTech Systems Private Limited is ISO 9001:2015 (Quality management system certified)</span>
-          </div>
-          <div className="header-certification-group">
-            <span>VConnecTech Systems Private Limited is ISO 9001:2015 (Quality management system certified)</span>
-            <span>VConnecTech Systems Private Limited is ISO 9001:2015 (Quality management system certified)</span>
-          </div>
-        </div>
-      </div>
-
       {/* Persistent brand, desktop navigation, and account action */}
 
       <nav className="primary-nav" aria-label="Primary navigation">
@@ -247,6 +260,8 @@ export default function Header({ currentPage, setCurrentPage }) {
                     setActiveCategory('services');
                   } else if (currentPage === 'technologies') {
                     setActiveCategory('technologies');
+                  } else if (products.some((p) => p.page === currentPage)) {
+                    setActiveCategory('products');
                   }
                   setCompanyOpen(false);
                   setMegaOpen((open) => !open);
@@ -262,7 +277,8 @@ export default function Header({ currentPage, setCurrentPage }) {
               aria-current={currentPage === 'hackathon' ? 'page' : undefined}
               onClick={(event) => navigate(event, 'hackathon')}
             >
-              Marathon
+              <span>Marathon</span>
+              <img className="nav-badge-new" src={newBadge} alt="" aria-hidden="true" width="32" height="28" />
             </a>
             <a
               className={`desktop-nav-link ${currentPage === 'contact' ? 'is-active' : ''}`}
@@ -387,6 +403,17 @@ export default function Header({ currentPage, setCurrentPage }) {
                 <span>Technologies</span>
                 <ArrowRight />
               </button>
+              <button
+                type="button"
+                className={activeCategory === 'products' ? 'is-active' : ''}
+                aria-pressed={activeCategory === 'products'}
+                onMouseEnter={() => setActiveCategory('products')}
+                onFocus={() => setActiveCategory('products')}
+                onClick={() => setActiveCategory('products')}
+              >
+                <span>Products</span>
+                <ArrowRight />
+              </button>
               <div className="blog-coming-soon-wrapper">
                 <button
                   type="button"
@@ -428,6 +455,21 @@ export default function Header({ currentPage, setCurrentPage }) {
                 <a className="mega-overview-link" href="/technologies" onClick={(event) => navigate(event, 'technologies')}>
                   Explore Technologies <ArrowRight />
                 </a>
+              </div>
+            )}
+
+            {activeCategory === 'products' && (
+              <div className="mega-services-overview mega-products-overview" aria-live="polite">
+                {products.map((product) => (
+                  <article className="mega-service-summary" key={product.page}>
+                    <span className="mega-eyebrow">{product.eyebrow}</span>
+                    <h2>{product.title}</h2>
+                    <p>{product.description}</p>
+                    <a href={product.href} onClick={(event) => navigate(event, product.page)}>
+                      {product.cta} <ArrowRight />
+                    </a>
+                  </article>
+                ))}
               </div>
             )}
 
@@ -491,21 +533,42 @@ export default function Header({ currentPage, setCurrentPage }) {
               What We Do <ChevronDown />
             </button>
             <div className={`mobile-accordion-panel mobile-what-panel ${mobileSection === 'what-we-do' ? 'is-open' : ''}`} id="mobile-what-we-do-menu">
-              <span className="mobile-group-label">Services</span>
-              {services.map((service) => (
-                <a key={service.page} href={service.href} aria-current={currentPage === service.page ? 'page' : undefined} onClick={(event) => navigate(event, service.page)}>
-                  {service.label}
-                </a>
-              ))}
+              <details className="mobile-submenu" name="mobile-what-categories">
+                <summary className={services.some((service) => service.page === currentPage) ? 'is-current' : undefined}>
+                  Services <ChevronDown />
+                </summary>
+                <div className="mobile-submenu-links">
+                  {services.map((service) => (
+                    <a key={service.page} href={service.href} aria-current={currentPage === service.page ? 'page' : undefined} onClick={(event) => navigate(event, service.page)}>
+                      {service.label}
+                    </a>
+                  ))}
+                </div>
+              </details>
               <a className="mobile-category-link" href="/technologies" aria-current={currentPage === 'technologies' ? 'page' : undefined} onClick={(event) => navigate(event, 'technologies')}>Technologies</a>
-              <div className="blog-coming-soon-wrapper mobile-blog-wrapper">
-                <a href="#" onClick={(event) => event.preventDefault()} className="blog-coming-soon-link mobile-category-link">Industries</a>
-                <span className="blog-coming-soon-badge" aria-hidden="true">Coming Soon</span>
+              <details className="mobile-submenu" name="mobile-what-categories">
+                <summary className={products.some((product) => product.page === currentPage) ? 'is-current' : undefined}>
+                  Products <ChevronDown />
+                </summary>
+                <div className="mobile-submenu-links">
+                  {products.map((product) => (
+                    <a key={product.page} href={product.href} aria-current={currentPage === product.page ? 'page' : undefined} onClick={(event) => navigate(event, product.page)}>
+                      {product.label}
+                    </a>
+                  ))}
+                </div>
+              </details>
+              <div className="mobile-category-unavailable" aria-disabled="true">
+                <span>Industries</span>
+                <span className="mobile-coming-soon">Coming soon</span>
               </div>
             </div>
           </div>
 
-          <a href="/hackathon" aria-current={currentPage === 'hackathon' ? 'page' : undefined} onClick={(event) => navigate(event, 'hackathon')}>Marathon</a>
+          <a href="/hackathon" className="mobile-marathon-link" aria-current={currentPage === 'hackathon' ? 'page' : undefined} onClick={(event) => navigate(event, 'hackathon')}>
+            <span>Marathon</span>
+            <img className="nav-badge-new" src={newBadge} alt="" aria-hidden="true" width="32" height="28" />
+          </a>
           <a href="/contact" aria-current={currentPage === 'contact' ? 'page' : undefined} onClick={(event) => navigate(event, 'contact')}>Contact Us</a>
 
         </nav>

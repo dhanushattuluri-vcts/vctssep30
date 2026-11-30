@@ -37,7 +37,7 @@ def main():
         backend.mkdir(parents=True)
 
         # Use an allowlist: never copy .env, SQLite databases, logs or caches.
-        for directory in ("app", "config", "routes", "resources/views", "database/migrations"):
+        for directory in ("app", "config", "routes", "resources/views", "resources/mail", "database/migrations"):
             shutil.copytree(BACKEND / directory, backend / directory)
         for name in ("artisan", "composer.json", "composer.lock", "bootstrap/app.php", "bootstrap/providers.php", "scripts/hosting-setup.php"):
             destination = backend / name
@@ -71,7 +71,19 @@ def main():
                     raise RuntimeError(f"Refusing to package private runtime file: {relative}")
                 bundle.write(path, relative)
         shutil.copy2(DEPLOY / "README.md", OUTPUT / "UPLOAD-INSTRUCTIONS.md")
+        # Separate archives support updating the existing cPanel folders without
+        # nesting another public_html directory inside the document root.
+        frontend_archive = OUTPUT / "vcts-frontend-latest.zip"
+        with zipfile.ZipFile(frontend_archive, "w", zipfile.ZIP_DEFLATED) as bundle:
+            for path in sorted(public.rglob("*")):
+                bundle.write(path, path.relative_to(public))
+        backend_archive = OUTPUT / "vcts-backend-latest.zip"
+        with zipfile.ZipFile(backend_archive, "w", zipfile.ZIP_DEFLATED) as bundle:
+            for path in sorted(backend.rglob("*")):
+                bundle.write(path, path.relative_to(package))
         print(f"\nReady to upload: {archive} ({archive.stat().st_size / 1024 / 1024:.1f} MiB)")
+        print(f"Frontend only (extract in public_html): {frontend_archive}")
+        print(f"Backend only (extract in account home): {backend_archive}")
         print("Hosting database and mail settings still need to be entered in the server's .env.")
 
 

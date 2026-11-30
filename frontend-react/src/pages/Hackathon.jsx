@@ -58,10 +58,8 @@ import whySketchImage from '../assets/image/Hackathon/why_join_sketch.webp'
 import imgGoldTrophyPodium from '../assets/image/Hackathon/gold_trophy_podium.webp'
 import imgSilverTrophyPodium from '../assets/image/Hackathon/silver_trophy_podium.webp'
 import imgBronzeTrophyPodium from '../assets/image/Hackathon/bronze_trophy_podium.webp'
-import qrCodeImg from '../assets/image/qu1.webp'
 import '../assets/css/Hackathon.css'
 
-const registrationUrl = 'https://docs.google.com/forms/d/1nnBQpB98BdhGOzty5amZDDyz1y1WTlItw1qluxSioMg/viewform?pli=1&ts=6aaa8a48&edit_requested=true'
 
 // ==========================================
 // SHARED UTILITIES & HOOKS
@@ -127,7 +125,7 @@ function HeroMain() {
   return (
     <div className="hero-main">
       <p className="hero-event-name">VConnecTech <strong>Engineering</strong> <strong>Marathon</strong></p>
-      <p className="hero-audience">Open to all degrees and disciplines.</p>
+      <p className="hero-audience">Open to all degrees and working professionals.</p>
       <h1 className="hero-title">
         <span>One Problem.</span>
         <span>One Team.</span>
@@ -170,7 +168,7 @@ function HeroStats() {
         </div>
         <div className="stat">
           <UsersRound aria-hidden="true" />
-          <div><div className="lbl">Team size</div><div className="num">5–8 members</div></div>
+          <div><div className="lbl">Team size</div><div className="num">4–5 members</div></div>
         </div>
         <div className="stat">
           <ClipboardPenLine aria-hidden="true" />
@@ -178,7 +176,7 @@ function HeroStats() {
         </div>
         <div className="stat">
           <CalendarDays aria-hidden="true" />
-          <div><div className="lbl">Registration closes</div><div className="num">October 15</div></div>
+          <div><div className="lbl">Registration closed</div><div className="num">October 25</div></div>
         </div>
       </div>
     </div>
@@ -232,7 +230,7 @@ function AboutSection() {
             <p className="about-tagline">From concept to real-world impact.</p>
 
             <p className="about-lede">
-              The VConnecTech Engineering Marathon is an open innovation program where individuals submit ideas and selected teams turn them into real, working prototypes. We provide the tools, infrastructure, expert guidance, and ecosystem support to help you build from concept to demo in roughly three months, from the October 15 registration deadline to final demos after December 16.
+              The VConnecTech Engineering Marathon is an open innovation program where individuals submit ideas and selected teams turn them into real, working prototypes. We provide the tools, infrastructure, expert guidance, and ecosystem support to help you build from concept to demo in roughly three months, with implementation scheduled from December 6 to January 4. Registration, idea submission, and DPR submissions are now closed. Final demo dates and venue will be announced soon.
             </p>
 
             <div className="about-cards-grid">
@@ -240,7 +238,7 @@ function AboutSection() {
                 <div className="card-icon-box">
                   <Target className="card-icon" aria-hidden="true" />
                 </div>
-                <span className="card-text">Open to all degrees and disciplines</span>
+                <span className="card-text">Open to all degrees and working professionals</span>
                 <span className="card-accent-bar" aria-hidden="true" />
               </div>
 
@@ -343,7 +341,7 @@ function WhoSection() {
       <div className="wrap">
 
         <h2 className="section-title reveal">Who Can <span className="title-hl">Participate?</span></h2>
-        <p className="section-tagline section-tagline--center reveal">Open to all degrees and disciplines.</p>
+        <p className="section-tagline section-tagline--center reveal">Open to all degrees and working professionals.</p>
         <p className="lede reveal">Students, freshers, professionals, independent innovators, and researchers are welcome to bring forward meaningful ideas and help turn them into working solutions.</p>
         <div className="who-grid">
           {whoCards.map((card) => (
@@ -401,7 +399,7 @@ function EngineeringCapabilityCards() {
       <div className="engineering-capabilities__container">
         <header className="engineering-capabilities__heading engineering-capabilities__reveal">
           <h2 id="engineering-capabilities-title">What We <span>Engineer</span></h2>
-          <p>At VConnectTech Systems.</p>
+          <p>At VConnecTech Systems.</p>
         </header>
         <div className="engineering-capabilities__grid">
           {engineeringCapabilities.map(({ title, description, tags, icon: Icon }, index) => (
@@ -458,19 +456,19 @@ function DomainsSection() {
 // ==========================================
 
 const steps = [
-  { num: '01', label: 'Registration & Idea Submission', date: 'October 1 – October 15', desc: 'Submit your problem, solution, concept, and expected impact.', icon: 'abstract', left: '6%', top: '84%', iconTop: '71%' },
-  { num: '02', label: 'Shortlist Announced', date: 'October 16', desc: 'Ideas are evaluated for value, feasibility, innovation, and impact. Shortlisted teams advance to the detailed proposal round.', icon: 'report', left: '20%', top: '74%', iconTop: '61%' },
-  { num: '03', label: 'Detailed Proposal Development', date: 'October 16 – November 15', desc: 'Develop and present your technical architecture, implementation plan, resources, and business case to the jury.', icon: 'presentation', left: '32%', top: '66%', iconTop: '53%' },
-  { num: '04', label: 'Implementation Shortlist', date: 'Around November 16', desc: 'The jury selects the top 20 teams to advance to implementation.', icon: 'bootcamp', left: '45%', top: '56%', iconTop: '43%' },
-  { num: '05', label: 'Implementation & Hardware Demo Build', date: 'November 16 – December 15', desc: 'Build, integrate, test, and validate a working hardware demo during one month of hands-on development.', icon: 'prototype', left: '60%', top: '46%', iconTop: '33%' },
-  { num: '06', label: 'Final Demo', date: 'Post December 16. Dates and venue will be announced soon.', desc: 'Present a live demo for engineering, product, business, and jury validation.', icon: 'demo', left: '76%', top: '32%', iconTop: '19%' },
-  { num: '07', label: 'Recognition & Next Steps', date: 'Post December 16', desc: 'Winner announced at Demo Day, with recognition and potential opportunities for top performers.', icon: 'hired', left: '88%', top: '20%', final: true },
+  { num: '01', status: 'completed', label: 'Registration & Idea Submission', date: 'October 11 – October 25', desc: 'Submit your problem, solution, concept, and expected impact.', icon: 'abstract', left: '6%', top: '84%', iconTop: '71%' },
+  { num: '02', status: 'completed', label: 'Shortlist Announced', date: 'October 26', desc: 'Congratulations to the teams selected for the next phase! Selected participants advance to detail proposal development.', icon: 'report', left: '20%', top: '74%', iconTop: '61%' },
+  { num: '03', markerColor: 'green', status: 'completed', label: 'DPR Submissions Closed', date: 'Results will be announced soon', desc: 'Detailed Project Report (DPR) submissions are closed. Results will be announced soon.', icon: 'report', left: '32%', top: '66%', iconTop: '53%' },
+  { num: '04', highlight: true, status: 'upcoming', label: 'Project PPT Presentation (Virtual)', date: 'December 4', desc: 'Present your project PPT virtually to the jury. Presentation details, time slots, PPT requirements, and other information will be shared via email.', icon: 'presentation', left: '45%', top: '56%', iconTop: '43%' },
+  { num: '05', status: 'upcoming', label: 'Shortlisted Project Announcements', date: 'December 5', desc: 'Projects shortlisted for the implementation phase will be announced.', icon: 'bootcamp', left: '60%', top: '46%', iconTop: '33%' },
+  { num: '06', status: 'upcoming', label: 'Implementation Phase', date: 'December 6 – January 4', desc: 'Build, integrate, test, and validate a working hardware demo during one month of hands-on development.', icon: 'prototype', left: '76%', top: '32%', iconTop: '19%' },
+  { num: '07', status: 'upcoming', label: 'Final Demo', date: 'Dates and venue will be announced soon.', desc: 'Present a live demo for engineering, product, business, and jury validation. Winners will be announced at Demo Day, with recognition and potential opportunities for top performers.', icon: 'demo', left: '88%', top: '20%', final: true },
 ]
 
 const summary = [
   { value: '7', label: 'Journey Stages', icon: 'summit' },
   { value: '≈3', label: 'Months Overall', icon: 'target' },
-  { value: '5–8', label: 'Team Members', icon: 'opportunities' },
+  { value: '4–5', label: 'Team Members', icon: 'opportunities' },
   { value: 'Impact', label: 'The Destination', icon: 'trophy' },
 ]
 
@@ -506,47 +504,32 @@ function SummaryIcon({ type }) {
 
 function JourneySection() {
   const ref = useScrollReveal(0.12)
-  const [activeStepIndex, setActiveStepIndex] = useState(6)
-  const [userInteracted, setUserInteracted] = useState(false)
-
-  // Advance the journey automatically until direct interaction gives the visitor control.
-
-  useEffect(() => {
-    if (userInteracted) return
-    const timer = setInterval(() => {
-      setActiveStepIndex((prev) => (prev + 1) % steps.length)
-    }, 2800)
-    // Clear the interval whenever interaction state changes or the section unmounts.
-
-    return () => clearInterval(timer)
-  }, [userInteracted])
-
-  const handleStepHover = (index) => {
-    setUserInteracted(true)
-    setActiveStepIndex(index)
-  }
+  const [activeStepIndex, setActiveStepIndex] = useState(null)
+  const handleStepHover = (index) => setActiveStepIndex(index)
 
   return (
     <section id="journey" ref={ref}>
       <div className="wrap">
         <h2 className="section-title reveal">Your <span className="title-hl">Journey</span></h2>
         <p className="section-tagline reveal">One problem. One team. Real impact.</p>
-        <p className="lede reveal">Register by October 15, develop your detailed proposal from October 16 to November 15, build from November 16 to December 15, and present your final demo after December 16.</p>
+        <p className="lede reveal">DPR submissions are closed. Results will be announced soon. Project PPT presentations will be held virtually on December 4, followed by shortlisted project announcements on December 5. The implementation phase runs from December 6 to January 4. Final demo dates and venue will be announced soon.</p>
 
         <div className="journey-layout" style={{ marginTop: '40px' }}>
           <div className="journey-copy">
-            <div className="journey reveal" onMouseLeave={() => setUserInteracted(false)}>
+            <div className="journey reveal" onMouseLeave={() => setActiveStepIndex(null)}>
               <div className="journey-line" />
               {steps.map((step, idx) => {
                 const isActive = idx === activeStepIndex
                 return (
                   <div
-                    className={`j-step${step.final ? ' final' : ''}${isActive ? ' active' : ''}`}
+                    className={`j-step phase-${step.status}${step.markerColor === 'green' ? ' marker-green' : ''}${step.highlight ? ' step-highlight' : ''}${step.final ? ' final' : ''}${isActive ? ' active' : ''}`}
                     key={step.num}
+                    aria-current={step.status === 'current' ? 'step' : undefined}
                     onMouseEnter={() => handleStepHover(idx)}
                   >
-                    <div className="j-num">{step.num}</div>
+                    <div className="j-num">{step.status === 'completed' || step.markerColor === 'green' ? <Check aria-hidden="true" size={20} /> : step.num}</div>
                     <div className="j-body">
+                      <span className="journey-phase-status">{step.statusLabel || (step.status === 'completed' ? 'Completed' : step.status === 'current' ? 'In progress' : 'Upcoming')}</span>
                       <h3>{step.label}</h3>
                       <p className="j-desc"><strong>{step.date}</strong></p>
                       {step.desc && <p className="j-desc">{step.desc}</p>}
@@ -570,7 +553,7 @@ function JourneySection() {
                 const isActive = stepIdx === activeStepIndex
                 return (
                   <span
-                    className={`journey-checkpoint-icon${isActive ? ' active' : ''}`}
+                    className={`journey-checkpoint-icon phase-${step.status}${isActive ? ' active' : ''}`}
                     key={`${step.num}-icon`}
                     style={{ left: step.left, top: step.iconTop, '--marker-delay': `${0.4 + index * 0.1}s` }}
                     onMouseEnter={() => handleStepHover(stepIdx)}
@@ -585,13 +568,13 @@ function JourneySection() {
                 const isActive = index === activeStepIndex
                 return (
                   <span
-                    className={`journey-map-marker${step.final ? ' final' : ''}${isActive ? ' active' : ''}`}
+                    className={`journey-map-marker phase-${step.status}${step.markerColor === 'green' ? ' marker-green' : ''}${step.highlight ? ' step-highlight' : ''}${step.final ? ' final' : ''}${isActive ? ' active' : ''}`}
                     key={step.num}
                     style={{ left: step.left, top: step.top, '--marker-delay': `${0.35 + index * 0.1}s` }}
                     onMouseEnter={() => handleStepHover(index)}
                     aria-hidden="true"
                   >
-                    {step.num}
+                    {step.status === 'completed' || step.markerColor === 'green' ? <Check size={16} /> : step.num}
                     {isActive && <span className="journey-marker-ring" />}
                   </span>
                 )
@@ -962,6 +945,7 @@ function BuildOutputSection() {
 
 function RegisterSection() {
   const ref = useScrollReveal(0.12)
+  const termsDialogRef = useRef(null)
 
   return (
     <section id="register" ref={ref}>
@@ -974,38 +958,69 @@ function RegisterSection() {
             <div className="register-content-left">
               <div className="register-kicker">
                 <span className="diamond" aria-hidden="true">◆</span>
-                START YOUR ENGINEERING MARATHON
+                REGISTRATION CLOSED
               </div>
               <h2 className="register-title">
-                Ready to <span className="register-title-hl">build the future?</span>
+                The journey <span className="register-title-hl">continues.</span>
               </h2>
               <p className="register-lede">
-                Bring your idea. Join the Engineering Marathon. Let’s engineer impact together. Registration &amp; Idea Submission closes October 15.
+                Registration and idea submission closed on October 25. DPR submissions are also closed, and results will be announced soon. Virtual project PPT presentations are scheduled for December 4, with shortlisted projects announced on December 5.
               </p>
 
 
 
               <div className="register-cta-wrap">
-                <a href={registrationUrl} className="register-btn-primary" target="_blank" rel="noreferrer">
-                  <span>Register Now</span>
+                <a href="#journey" className="register-btn-primary">
+                  <span>View the Timeline</span>
                   <ArrowRight className="register-btn-arrow" aria-hidden="true" strokeWidth={2.2} />
                 </a>
               </div>
             </div>
 
-            <div className="register-qr-col">
-              <a className="register-qr-card" href={registrationUrl} target="_blank" rel="noreferrer" aria-label="Open Engineering Marathon registration form">
-                <div className="qr-img-wrapper">
-                  <img src={qrCodeImg} alt="Register QR Code" className="qr-code-img" decoding="async" />
-                </div>
-                <div className="qr-label-pill">
-                  <span className="pulse-dot" aria-hidden="true" />
-                  <span>SCAN TO REGISTER</span>
-                </div>
-              </a>
-            </div>
+            <aside className="register-status-card" aria-label="Current marathon stage">
+              <CalendarDays aria-hidden="true" />
+              <p className="register-status-label">Current stage</p>
+              <h3>DPR Submissions Closed</h3>
+              <p className="register-status-date">Results will be announced soon</p>
+              <p>Implementation runs from December 6 to January 4. Final demo dates and venue will be announced soon.</p>
+            </aside>
           </div>
         </div>
+        <p className="register-terms">
+          <button type="button" className="register-terms-trigger" onClick={() => termsDialogRef.current?.showModal()} aria-haspopup="dialog">
+            <strong>** <span className="register-terms-label">Terms and conditions apply</span></strong>
+          </button>
+        </p>
+        <dialog
+          ref={termsDialogRef}
+          className="marathon-terms-dialog"
+          aria-labelledby="marathon-terms-title"
+          onClick={(event) => {
+            if (event.target !== event.currentTarget) return
+            const bounds = event.currentTarget.getBoundingClientRect()
+            if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+              event.currentTarget.close()
+            }
+          }}
+        >
+          <div className="marathon-terms-header">
+            <h2 id="marathon-terms-title">Terms &amp; Conditions</h2>
+            <button type="button" className="marathon-terms-close" onClick={() => termsDialogRef.current?.close()} aria-label="Close Terms and Conditions" autoFocus>×</button>
+          </div>
+          <ul className="marathon-terms-list">
+            <li>Participation in the VConnecTech Systems Engineering Marathon is subject to the eligibility criteria and guidelines communicated by the company.</li>
+            <li>Participants are expected to submit their work within the specified timelines and follow the submission format and evaluation criteria provided by VConnecTech Systems.</li>
+            <li>All submissions will be evaluated by an internal/expert panel based on parameters such as technical quality, innovation, implementation, presentation, originality, and overall performance.</li>
+            <li><strong>The announced prize amount represents the maximum potential prize. The final prize money awarded may vary based on the participant's/team's overall performance, quality of the submission, achievement of the evaluation criteria, and the final decision of VConnecTech Systems.</strong></li>
+            <li><strong>VConnecTech Systems reserves the right to revise, reduce, withhold, or restructure the prize amount based on the quality of submissions, evaluation results, participation levels, operational considerations, or other circumstances affecting the conduct of the Marathon.</strong></li>
+            <li>Meeting the basic eligibility criteria or reaching the final round does not automatically guarantee the full announced prize amount.</li>
+            <li>The decision of the evaluation panel and VConnecTech Systems regarding selection of winners, ranking, and prize allocation shall be final.</li>
+            <li>Any plagiarism, misrepresentation, false information, or violation of the Marathon guidelines may result in disqualification.</li>
+            <li>VConnecTech Systems reserves the right to modify the timelines, evaluation process, event format, venue, prize structure, or other Marathon-related conditions, if required.</li>
+            <li>In case of circumstances beyond the company's reasonable control, VConnecTech Systems may postpone, modify, suspend, or cancel the Marathon.</li>
+            <li>By registering for and participating in the Marathon, participants acknowledge and agree to these Terms &amp; Conditions.</li>
+          </ul>
+        </dialog>
       </div>
     </section>
   )

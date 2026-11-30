@@ -86,7 +86,7 @@ export default function EngineeringTeam() {
           </svg>
 
           <div className="engineering-team__count">
-            <strong>5–8</strong>
+            <strong>4–5</strong>
             <span>members</span>
           </div>
 
@@ -193,7 +193,7 @@ export default function EngineeringTeam() {
         </div>
 
         <div className="engineering-team__mobile-count">
-          <strong>5–8</strong>
+          <strong>4–5</strong>
           <span>members</span>
         </div>
 

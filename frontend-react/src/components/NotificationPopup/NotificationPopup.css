@@ -1,0 +1,350 @@
+/* =========================================================
+   Global Circular Notification Popup Styles (White & Blue Theme)
+   ========================================================= */
+
+.notification-popup-wrapper {
+  position: fixed;
+  bottom: calc(28px + var(--notification-footer-offset, 0px));
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  pointer-events: none;
+  animation: notification-entrance 450ms ease-out both;
+}
+
+@keyframes notification-entrance {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.notification-popup-wrapper * {
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+/* =========================================================
+   1. Floating Circle Trigger Button
+   ========================================================= */
+
+.notification-circle-trigger {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  isolation: isolate;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.notification-circle-trigger:hover {
+  transform: scale(1.08);
+}
+
+.notification-circle-trigger:focus-visible {
+  outline: 3px solid #0788f0;
+  outline-offset: 4px;
+}
+
+/* Pulsing outer yellow aura glow */
+.circle-aura {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 40%, rgba(255, 215, 0, 0.7) 65%, rgba(255, 193, 7, 0.25) 80%, transparent 100%);
+  z-index: -1;
+  opacity: 0.85;
+  filter: blur(7px);
+  transition: opacity 0.3s ease;
+}
+
+.notification-circle-trigger.has-pulse .circle-aura {
+  animation: notification-circle-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes notification-circle-pulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+    box-shadow: 0 0 20px 6px rgba(255, 215, 0, 0.6), 0 0 36px 10px rgba(255, 193, 7, 0.4);
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+    box-shadow: 0 0 24px 6px rgba(255, 215, 0, 0.65), 0 0 36px 10px rgba(255, 193, 7, 0.35);
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0.65;
+    box-shadow: 0 0 20px 6px rgba(255, 215, 0, 0.6), 0 0 36px 10px rgba(255, 193, 7, 0.4);
+  }
+}
+
+.circle-inner {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #075ee6 0%, #0788f0 100%);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 36px rgba(255, 193, 7, 0.65), 0 0 30px rgba(255, 215, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.notification-circle-trigger:hover .circle-inner {
+  background: linear-gradient(135deg, #004fcf 0%, #0077df 100%);
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+  box-shadow: 0 16px 46px rgba(255, 215, 0, 0.85), 0 0 40px rgba(255, 193, 7, 0.75);
+}
+
+.trigger-icon {
+  width: 48px;
+  height: 48px;
+  stroke-width: 2.2;
+  color: #ffffff;
+  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.8));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+}
+
+.notification-circle-trigger:hover .trigger-icon {
+  transform: rotate(12deg) scale(1.1);
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.95));
+}
+
+/* Glowing status badge dot */
+.live-indicator {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+}
+
+/* Tooltip badge on hover/collapsed */
+.circle-tooltip {
+  position: absolute;
+  right: 96px;
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(7, 94, 230, 0.22);
+  color: #071f55;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(7, 31, 85, 0.14);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.notification-circle-trigger:hover .circle-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* =========================================================
+   2. Expanded Notification Card (White & Blue Theme)
+   ========================================================= */
+
+.notification-card {
+  position: relative;
+  width: min(340px, calc(100vw - 36px));
+  padding: 24px 22px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(7, 94, 230, 0.22);
+  border-top: 3px solid #0868e8;
+  max-height: max(180px, calc(100dvh - 220px - var(--notification-footer-offset, 0px)));
+  overflow-y: auto;
+  box-shadow: 0 24px 52px -10px rgba(7, 31, 85, 0.18), 0 4px 16px rgba(7, 94, 230, 0.08), inset 0 1px 0 #ffffff;
+  backdrop-filter: blur(16px);
+  color: #071f55;
+  animation: notification-card-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes notification-card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dismiss button */
+.notification-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f0f5fa;
+  color: #50617c;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.notification-close-btn:hover {
+  background: #e2ecf8;
+  color: #071f55;
+}
+
+.notification-close-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Card Content */
+.notification-card-body {
+  margin-bottom: 18px;
+}
+
+.notification-title {
+  margin: 0 0 16px;
+  padding-right: 24px;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #071f55;
+}
+
+.notification-title span {
+  background: linear-gradient(90deg, #075ee6, #0788f0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.notification-desc {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: #142d50;
+}
+
+.notification-encouragement {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #d6e6ff;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #edf4ff, #f5faff);
+}
+
+.notification-encouragement h4 {
+  margin: 0 0 7px;
+  color: #071f55;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.notification-encouragement p {
+  margin: 0;
+  color: #142d50;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.notification-desc strong {
+  color: #071f55;
+  font-weight: 700;
+}
+
+/* Card Action */
+.notification-card-footer {
+  display: flex;
+}
+
+.notification-cta-btn {
+  display: inline-flex;
+  width: 100%;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #075ee6 0%, #0788f0 100%);
+  color: #ffffff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(7, 94, 230, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.notification-cta-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #004fcf 0%, #0077df 100%);
+  box-shadow: 0 14px 28px rgba(7, 94, 230, 0.4);
+}
+
+.notification-cta-btn svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.2s ease;
+}
+
+.notification-cta-btn:hover svg {
+  transform: translateX(4px);
+}
+
+/* Responsive Tweaks */
+@media (prefers-reduced-motion: reduce) {
+  .notification-popup-wrapper,
+  .notification-circle-trigger.has-pulse .circle-aura,
+  .notification-card { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .notification-popup-wrapper {
+    bottom: calc(18px + var(--notification-footer-offset, 0px));
+    right: 18px;
+  }
+
+  .notification-card {
+    width: calc(100vw - 36px);
+    padding: 20px 18px 18px;
+  }
+
+  .circle-tooltip {
+    display: none;
+  }
+}

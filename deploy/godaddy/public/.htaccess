@@ -17,7 +17,7 @@ RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
 # Missing assets must return 404, not a successful HTML page.
-RewriteRule ^(?:assets|brochures)/ - [R=404,L]
+RewriteRule ^(?:assets|brochures|datasheets)/ - [R=404,L]
 
 # Support direct navigation and refresh on React pages such as /contact.
 RewriteRule ^ index.html [L]

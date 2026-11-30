@@ -1,10 +1,49 @@
-# Install the contact form on GoDaddy cPanel
+# Deploy the VCTS website and forms on GoDaddy cPanel
 
 The website runs on GoDaddy's Apache/PHP hosting, saves enquiries in its MySQL
 database, and processes notification and thank-you emails using a cPanel cron
 job. Your computer, VS Code, Vite and `php artisan serve` can all be closed after
 deployment. No Node.js process, Composer installation or persistent queue worker
 is required on the hosting account.
+
+## Updating the existing installation shown in the screenshots
+
+The production account already has `public_html`, private `vcts-backend`, the
+website database and a once-per-minute `enquiries:work` cron job. Reuse them.
+Do not create a new database or delete existing tables.
+
+The build now produces separate archives:
+
+- `vcts-frontend-latest.zip`: contents go directly inside `public_html`, without
+  another enclosing folder. Includes React assets and the API routing bridge.
+- `vcts-backend-latest.zip`: contains `vcts-backend/`; extract in the account home
+  (`/home/yk8cpp18tz31`), outside `public_html`.
+- `vcts-godaddy.zip`: combined package; use only if deploying both together.
+
+Back up current files and export the current website database first. The main
+`public_html` contains other domains' directories; do not empty it or remove
+those directories. Upload/extract only the updated application files. Preserve
+any hosting-generated PHP handler in `.htaccess`.
+
+The backend archives omit `.env`, all existing runtime storage contents,
+databases, logs and caches. Preserve the deployed `.env` and `APP_KEY`; do not
+replace them with `.env.example` or the local testing `.env`. Keep the deployed
+`ENQUIRY_RECIPIENT` and SMTP/sender settings exactly as used by the live contact
+form. Both contact and SOM notifications use that existing recipient; the local
+test mailbox is not a production fallback. An obsolete
+`DATASHEET_REQUEST_RECIPIENT` setting can be removed; it is no longer used.
+
+After code upload, run the **temporary** `hosting-setup.php --refresh` cron
+command described in the final section, confirm `Setup complete`, then remove
+only that temporary job. Keep the existing permanent `enquiries:work` job;
+there is no need for a second email worker.
+
+SOM submissions save into the existing `enquiries` table, with a message prefix
+`[VCT SOM-iMX8M-PLUS datasheet request]`. In production, each submission also
+creates two persistent email jobs for the existing worker: a confirmation to
+the visitor and a details email to `ENQUIRY_RECIPIENT`. No PDF is downloaded.
+Existing enquiry records are preserved. In phpMyAdmin, select the current
+website database and browse `enquiries`; do not use Empty, Drop or a reset SQL.
 
 ## 1. Build the upload package
 

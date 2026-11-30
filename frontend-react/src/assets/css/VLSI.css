@@ -1,3 +1,5 @@
+/* Keep page tokens and element defaults local: lazy route styles remain loaded after navigation. */
+
 /*
  * VLSI Page Styles
  *
@@ -11,7 +13,7 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
-:root {
+.vlsi-page {
     --sky-50: #f0f7ff;
     --sky-100: #e0efff;
     --sky-200: #bcdcff;
@@ -45,17 +47,17 @@
     --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-* {
+:where(.vlsi-page) * {
     box-sizing: border-box;
     margin: 0;
     padding: 0
 }
 
-html {
+html:has(.vlsi-page) {
     scroll-behavior: smooth
 }
 
-body {
+.vlsi-page {
     font-family: var(--sans);
     color: var(--ink);
     background: transparent;
@@ -66,17 +68,17 @@ body {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-img {
+:where(.vlsi-page) img {
     max-width: 100%;
     display: block
 }
 
-a {
+:where(.vlsi-page) a {
     color: inherit;
     text-decoration: none
 }
 
-button {
+:where(.vlsi-page) button {
     font: inherit;
     cursor: pointer;
     border: 0;
@@ -84,11 +86,11 @@ button {
     color: inherit
 }
 
-ul {
+:where(.vlsi-page) ul {
     list-style: none
 }
 
-::selection {
+:where(.vlsi-page) ::selection {
     background: var(--sky-300);
     color: var(--sky-900)
 }
@@ -103,8 +105,7 @@ ul {
 
 /* ============ ANIMATED SKY BG (leaks while scrolling) ============ */
 
-html,
-body {
+.vlsi-page {
     background: linear-gradient(180deg, #ffffff 0%, #f4faff 25%, #e6f2ff 50%, #f0f7ff 75%, #ffffff 100%)
 }
 
@@ -482,9 +483,11 @@ body {
     0% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(1.035);
     }
+
     100% {
         transform: scale(1);
     }
@@ -727,7 +730,7 @@ body {
 
 /* Extra design tokens for this section */
 
-:root {
+.vlsi-page {
     --primary: var(--sky-600);
     --primary-deep: var(--sky-900);
     --primary-soft: var(--sky-100);
@@ -2163,7 +2166,7 @@ body {
 }
 
 @media(prefers-reduced-motion:reduce) {
-    * {
+    :where(.vlsi-page) * {
         animation: none !important;
         transition: none !important
     }
@@ -2668,4 +2671,8 @@ body {
 
 .vlsipg-grid-overlay {
     animation: vlsipgGridEntrance 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.vlsi-page) { scroll-behavior: auto; }
 }

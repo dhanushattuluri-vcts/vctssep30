@@ -1,0 +1,47 @@
+/* Reuse the SOM product layouts. These overrides fit the wider Power Module board. */
+.pm-page.pm-desktop {
+  background: var(--som-off-white);
+  color: var(--som-ink);
+  font-family: var(--som-sans);
+  overflow-x: clip;
+}
+
+.pm-desktop .pm-desktop-cta-art {
+  display: block;
+  height: auto;
+}
+
+.pm-desktop-spec-note {
+  margin: 0;
+  padding: 1rem 1.75rem;
+  border-top: 1px solid var(--som-border);
+  color: var(--som-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.pm-desktop .pm-desktop-cta {
+  background-image: url('../image/PMODULE/PMherosecBackground.png');
+  background-size: cover;
+}
+
+.pm-desktop .pm-desktop-cta-art {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  width: 48%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.pm-desktop .som-btn-primary:focus-visible,
+.pm-desktop .som-btn-secondary:focus-visible,
+.pm-desktop .som-spec-tab:focus-visible,
+.pm-desktop .som-faq-question:focus-visible {
+  outline: 2px solid var(--som-cobalt);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-desktop :is(.som-app-card, .som-software-card):hover { transform: none; }
+}
