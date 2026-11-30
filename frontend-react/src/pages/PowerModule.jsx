@@ -786,7 +786,7 @@ function PowerModuleDesktop() {
               </div>
             </div>
             <div className="pm-cta-image">
-              <img src={integrationBannerDesktop} alt="" loading="lazy" decoding="async" width="1440" height="960" />
+              <img src={integrationBannerDesktop} alt="" loading="lazy" decoding="async" width="2160" height="720" />
             </div>
           </div>
         </div>
@@ -970,10 +970,9 @@ export default function PowerModule() {
           <section className="pm-cta-section" aria-labelledby="pm-cta-heading">
             <div className="pm-container">
               <div className="pm-cta-card pm-reveal">
-                <picture className="pm-cta-image">
-                  <source media="(min-width: 768px)" srcSet={integrationBannerDesktop} />
-                  <img src={integrationBannerMobile} alt="" loading="lazy" decoding="async" width="960" height="640" />
-                </picture>
+                <div className="pm-cta-image">
+                  <img src={integrationBannerMobile} alt="" loading="lazy" decoding="async" width="1296" height="864" />
+                </div>
                 <div className="pm-cta-content">
                   <h2 id="pm-cta-heading" className="pm-cta-heading">Plan Your Integration</h2>
                   <p className="pm-cta-desc">Get the module datasheet or discuss design, validation, and customization with our engineering team.</p>

@@ -20,22 +20,25 @@
 }
 
 .pm-desktop .pm-desktop-cta {
-  display: grid;
-  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-  align-items: stretch;
-  aspect-ratio: auto;
-  padding: 0;
-  background: linear-gradient(135deg, var(--som-white), var(--som-off-white));
+  background: var(--pm-bg);
 }
 
 .pm-desktop-cta .som-cta-content {
-  align-self: center;
-  width: auto;
-  padding: clamp(2rem, 4vw, 3rem);
+  width: 40%;
+}
+
+.pm-desktop-cta .som-cta-content p {
+  max-width: calc(100% - 1.25rem);
 }
 
 .pm-desktop-cta .pm-cta-image {
-  aspect-ratio: 3 / 2;
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.pm-desktop-cta .pm-cta-image::after {
+  background: linear-gradient(90deg, #f3f8ffe6 0%, #f3f8ff73 27%, transparent 42%);
 }
 
 .pm-desktop .som-btn-primary:focus-visible,
