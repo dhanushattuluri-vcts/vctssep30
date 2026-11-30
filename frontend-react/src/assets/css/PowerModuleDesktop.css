@@ -6,6 +6,10 @@
   overflow-x: clip;
 }
 
+.pm-desktop #monitoring.som-software-section {
+  background: var(--som-white);
+}
+
 .pm-desktop .pm-desktop-cta-art {
   display: block;
   height: auto;
