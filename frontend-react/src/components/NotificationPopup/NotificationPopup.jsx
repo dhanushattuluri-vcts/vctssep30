@@ -129,7 +129,7 @@ export default function NotificationPopup({ currentPage, setCurrentPage }) {
               Engineering Marathon <span>2026</span>
             </h3>
             <p id="notification-popup-desc" className="notification-desc">
-              <strong>DPR submissions are closed.</strong> Results will be announced soon.
+              <strong>DPR results announced.</strong> Submissions are closed.
             </p>
             <div id="notification-encouragement" className="notification-encouragement">
               <h4>Upcoming</h4>

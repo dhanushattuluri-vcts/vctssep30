@@ -230,7 +230,7 @@ function AboutSection() {
             <p className="about-tagline">From concept to real-world impact.</p>
 
             <p className="about-lede">
-              The VConnecTech Engineering Marathon is an open innovation program where individuals submit ideas and selected teams turn them into real, working prototypes. We provide the tools, infrastructure, expert guidance, and ecosystem support to help you build from concept to demo in roughly three months, with implementation scheduled from December 6 to January 4. Registration, idea submission, and DPR submissions are now closed. Final demo dates and venue will be announced soon.
+              The VConnecTech Engineering Marathon is an open innovation program where individuals submit ideas and selected teams turn them into real, working prototypes. We provide the tools, infrastructure, expert guidance, and ecosystem support to help you build from concept to demo in roughly three months, with implementation scheduled from December 6 to January 4. Registration, idea submission, and DPR submissions are now closed. DPR results have been announced. Final demo dates and venue will be announced soon.
             </p>
 
             <div className="about-cards-grid">
@@ -458,7 +458,7 @@ function DomainsSection() {
 const steps = [
   { num: '01', status: 'completed', label: 'Registration & Idea Submission', date: 'October 11 – October 25', desc: 'Submit your problem, solution, concept, and expected impact.', icon: 'abstract', left: '6%', top: '84%', iconTop: '71%' },
   { num: '02', status: 'completed', label: 'Shortlist Announced', date: 'October 26', desc: 'Congratulations to the teams selected for the next phase! Selected participants advance to detail proposal development.', icon: 'report', left: '20%', top: '74%', iconTop: '61%' },
-  { num: '03', markerColor: 'green', status: 'completed', label: 'DPR Submissions Closed', date: 'Results will be announced soon', desc: 'Detailed Project Report (DPR) submissions are closed. Results will be announced soon.', icon: 'report', left: '32%', top: '66%', iconTop: '53%' },
+  { num: '03', markerColor: 'green', status: 'completed', label: 'DPR Submissions Closed', date: 'DPR results announced', desc: 'Detailed Project Report (DPR) submissions are closed, and the results have been announced.', icon: 'report', left: '32%', top: '66%', iconTop: '53%' },
   { num: '04', highlight: true, status: 'upcoming', label: 'Project PPT Presentation (Virtual)', date: 'December 4', desc: 'Present your project PPT virtually to the jury. Presentation details, time slots, PPT requirements, and other information will be shared via email.', icon: 'presentation', left: '45%', top: '56%', iconTop: '43%' },
   { num: '05', status: 'upcoming', label: 'Shortlisted Project Announcements', date: 'December 5', desc: 'Projects shortlisted for the implementation phase will be announced.', icon: 'bootcamp', left: '60%', top: '46%', iconTop: '33%' },
   { num: '06', status: 'upcoming', label: 'Implementation Phase', date: 'December 6 – January 4', desc: 'Build, integrate, test, and validate a working hardware demo during one month of hands-on development.', icon: 'prototype', left: '76%', top: '32%', iconTop: '19%' },
@@ -512,7 +512,7 @@ function JourneySection() {
       <div className="wrap">
         <h2 className="section-title reveal">Your <span className="title-hl">Journey</span></h2>
         <p className="section-tagline reveal">One problem. One team. Real impact.</p>
-        <p className="lede reveal">DPR submissions are closed. Results will be announced soon. Project PPT presentations will be held virtually on December 4, followed by shortlisted project announcements on December 5. The implementation phase runs from December 6 to January 4. Final demo dates and venue will be announced soon.</p>
+        <p className="lede reveal">DPR submissions are closed, and results have been announced. Project PPT presentations will be held virtually on December 4, followed by shortlisted project announcements on December 5. The implementation phase runs from December 6 to January 4. Final demo dates and venue will be announced soon.</p>
 
         <div className="journey-layout" style={{ marginTop: '40px' }}>
           <div className="journey-copy">
@@ -964,7 +964,7 @@ function RegisterSection() {
                 The journey <span className="register-title-hl">continues.</span>
               </h2>
               <p className="register-lede">
-                Registration and idea submission closed on October 25. DPR submissions are also closed, and results will be announced soon. Virtual project PPT presentations are scheduled for December 4, with shortlisted projects announced on December 5.
+                Registration and idea submission closed on October 25. DPR submissions are closed, and results have been announced. Virtual project PPT presentations are scheduled for December 4, with shortlisted projects announced on December 5.
               </p>
 
 
@@ -980,8 +980,8 @@ function RegisterSection() {
             <aside className="register-status-card" aria-label="Current marathon stage">
               <CalendarDays aria-hidden="true" />
               <p className="register-status-label">Current stage</p>
-              <h3>DPR Submissions Closed</h3>
-              <p className="register-status-date">Results will be announced soon</p>
+              <h3>DPR Results Announced</h3>
+              <p className="register-status-date">DPR submissions closed</p>
               <p>Implementation runs from December 6 to January 4. Final demo dates and venue will be announced soon.</p>
             </aside>
           </div>
