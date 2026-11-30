@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/(vlsi|embedded|edgeai|technologies|hackathon|contact|about|careers|som|power-module)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/careers/(students|experienced)",
+      "destination": "/index.html"
+    }
+  ]
+}
