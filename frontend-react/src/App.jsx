@@ -69,16 +69,19 @@ function NavigationScrollReset({ currentPage, navigationRequest }) {
   // page-specific scroll effects cannot intercept the route transition.
 
   useLayoutEffect(() => {
-    const target = navigationRequest.targetId && navigationRequest.targetId !== 'top'
-      ? document.getElementById(navigationRequest.targetId)
-      : null;
+    const getTargetTop = () => {
+      const { targetId } = navigationRequest;
+      const target = targetId && targetId !== 'top' ? document.getElementById(targetId) : null;
+      if (!target) return 0;
+
+      const marginTop = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      return Math.max(0, target.getBoundingClientRect().top + window.scrollY - marginTop);
+    };
     const previousScrollBehavior = document.documentElement.style.scrollBehavior;
 
     document.documentElement.style.scrollBehavior = 'auto';
     window.scrollTo({
-      top: target
-        ? target.getBoundingClientRect().top + window.scrollY
-        : 0,
+      top: getTargetTop(),
       left: 0,
       behavior: 'auto'
     });
@@ -87,20 +90,13 @@ function NavigationScrollReset({ currentPage, navigationRequest }) {
     // Give mount-time effects one frame to settle, then correct one position
     // change without starting another navigation loop.
     const correctionFrame = requestAnimationFrame(() => {
-      const currentTarget = navigationRequest.targetId && navigationRequest.targetId !== 'top'
-        ? document.getElementById(navigationRequest.targetId)
-        : null;
-      const expectedTop = currentTarget
-        ? currentTarget.getBoundingClientRect().top + window.scrollY
-        : 0;
+      const expectedTop = getTargetTop();
 
       if (Math.abs(window.scrollY - expectedTop) > 1) {
         const correctionScrollBehavior = document.documentElement.style.scrollBehavior;
         document.documentElement.style.scrollBehavior = 'auto';
         window.scrollTo({
-          top: currentTarget
-            ? currentTarget.getBoundingClientRect().top + window.scrollY
-            : 0,
+          top: expectedTop,
           left: 0,
           behavior: 'auto'
         });

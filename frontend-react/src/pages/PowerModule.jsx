@@ -85,168 +85,12 @@ function IconTile({ icon: Icon, compact = false }) {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────
-// DATASHEET REQUEST DIALOG  (reuses the same pattern as SOM)
-// ─────────────────────────────────────────────────────────────────
-
-function DatasheetDialog({ dialogRef, onClose }) {
-  const submittingRef = useRef(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [status, setStatus] = useState(null);
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    if (submittingRef.current) return;
-
-    const form = event.currentTarget;
-    const fields = new FormData(form);
-    const name = fields.get('full_name').trim();
-    const organization = fields.get('organization').trim();
-    const message = fields.get('message').trim();
-
-    if (!name || !organization || !message) {
-      setStatus({ type: 'error', message: 'Please enter your name, organization name, and a message.' });
-      return;
-    }
-
-    submittingRef.current = true;
-    setIsSubmitting(true);
-    setStatus(null);
-
-    try {
-      const response = await fetch('/api/datasheet-requests', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          full_name: name,
-          company_name: organization,
-          email: fields.get('email').trim(),
-          message,
-          product: 'Custom Digital Power Management Module',
-        }),
-      });
-      const result = await response.json().catch(() => null);
-
-      if (response.status !== 201) {
-        const detail = response.status === 422
-          ? Object.values(result?.errors || {}).flat().join(' ')
-          : response.status === 429 ? 'Too many requests. Please wait a minute and try again.' : null;
-        throw new Error(detail || result?.message || 'Unable to complete your request. Please try again.');
-      }
-
-      form.reset();
-      setStatus({ type: 'success', name, email: fields.get('email').trim() });
-    } catch (error) {
-      setStatus({
-        type: 'error',
-        message: error instanceof TypeError
-          ? 'Unable to connect. Please check your connection and try again.'
-          : error.message,
-      });
-    } finally {
-      submittingRef.current = false;
-      setIsSubmitting(false);
-    }
-  };
-
-  const closeDialog = () => {
-    setStatus(null);
-    onClose();
-  };
-
+function ViewSpecificationsLink() {
   return (
-    <dialog
-      ref={dialogRef}
-      className="pm-dialog"
-      aria-labelledby="pm-dialog-title"
-      aria-describedby="pm-dialog-description"
-      onClick={(event) => {
-        if (event.target !== event.currentTarget) return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        if (
-          event.clientX < bounds.left || event.clientX > bounds.right ||
-          event.clientY < bounds.top || event.clientY > bounds.bottom
-        ) closeDialog();
-      }}
-    >
-      <button type="button" className="pm-dialog-close" aria-label="Close datasheet request" onClick={closeDialog}>×</button>
-
-      {status?.type === 'success' ? (
-        <div className="pm-dialog-success" role="status">
-          <span className="pm-dialog-success-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="m7 12 3 3 7-7" /></svg>
-          </span>
-          <h2 id="pm-dialog-title">Request received</h2>
-          <p id="pm-dialog-description">
-            Thank you, <strong>{status.name}</strong>. Our engineering team will review your requirements
-            and send the Power Module datasheet to you shortly.
-          </p>
-          <div className="pm-dialog-confirmation">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m3 7 9 6 9-6" />
-            </svg>
-            <div>
-              <span>Confirmation email</span>
-              <strong>{status.email}</strong>
-            </div>
-          </div>
-          <p className="pm-dialog-inbox-note">Look out for your confirmation in your inbox shortly.</p>
-          <button type="button" className="pm-btn-primary" onClick={closeDialog}>Done</button>
-        </div>
-      ) : (
-        <>
-          <h2 id="pm-dialog-title">Request the Power Module Datasheet</h2>
-          <p id="pm-dialog-description">Tell us about your project and power requirements. Our team will get in touch.</p>
-          <form className="pm-dialog-form" onSubmit={handleSubmit} aria-busy={isSubmitting}>
-            <label htmlFor="pm-ds-name">Name
-              <input id="pm-ds-name" name="full_name" autoComplete="name" maxLength={150} required />
-            </label>
-            <label htmlFor="pm-ds-org">Organization name
-              <input id="pm-ds-org" name="organization" autoComplete="organization" maxLength={150} required />
-            </label>
-            <label htmlFor="pm-ds-email">Email
-              <input id="pm-ds-email" name="email" type="email" autoComplete="email" maxLength={254} required />
-            </label>
-            <label htmlFor="pm-ds-message">Message
-              <textarea id="pm-ds-message" name="message" rows={4} maxLength={9800} required />
-            </label>
-            {status?.type === 'error' && (
-              <p className="pm-dialog-error" role="alert">{status.message}</p>
-            )}
-            <button type="submit" className="pm-btn-primary" disabled={isSubmitting}>
-              {isSubmitting ? 'Submitting…' : 'Submit Request'}
-            </button>
-          </form>
-        </>
-      )}
-    </dialog>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────────
-// DATASHEET BUTTON (opens dialog)
-// ─────────────────────────────────────────────────────────────────
-
-function DatasheetButton({ label = 'Request Datasheet', className = 'pm-btn-primary' }) {
-  const dialogRef = useRef(null);
-
-  const openDialog = () => {
-    dialogRef.current?.showModal();
-  };
-
-  const closeDialog = () => {
-    dialogRef.current?.close();
-  };
-
-  return (
-    <>
-      <button type="button" className={className} aria-haspopup="dialog" onClick={openDialog}>
-        {label}
-        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10.5 4.5 15 9l-4.5 4.5" /></svg>
-      </button>
-      <DatasheetDialog dialogRef={dialogRef} onClose={closeDialog} />
-    </>
+    <a href="#specifications" className="pm-btn-primary">
+      View Specifications
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10.5 4.5 15 9l-4.5 4.5" /></svg>
+    </a>
   );
 }
 
@@ -522,7 +366,7 @@ const faqItems = [
   },
   {
     q: 'How can I request a datasheet or discuss integration requirements?',
-    a: 'Use the "Request Datasheet" button on this page to submit a request through our team. For integration discussions, use the "Contact Sales" or "Contact Us" links to connect with our engineering team directly.',
+    a: 'Select "View Specifications" to see the technical details. To request a datasheet or discuss integration, contact our engineering team.',
   },
 ];
 
@@ -607,7 +451,7 @@ function PowerModuleIntro() {
               intelligent telemetry, and advanced protection in a compact design.
             </p>
             <div className="pm-hero-actions">
-              <DatasheetButton label="Request Datasheet" className="pm-btn-primary" />
+              <ViewSpecificationsLink />
               <a href="/contact" className="pm-btn-secondary">Contact Sales</a>
             </div>
           </div>
@@ -977,7 +821,7 @@ export default function PowerModule() {
                   <h2 id="pm-cta-heading" className="pm-cta-heading">Plan Your Integration</h2>
                   <p className="pm-cta-desc">Get the module datasheet or discuss design, validation, and customization with our engineering team.</p>
                   <div className="pm-cta-actions">
-                    <DatasheetButton />
+                    <ViewSpecificationsLink />
                     <a href="/contact" className="pm-btn-secondary">Contact Us</a>
                   </div>
                 </div>
