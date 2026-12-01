@@ -6,8 +6,6 @@
  * pale blue hero sections, card-based layouts, and smooth scroll-reveal animations.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 /* ═══════════════════════════════════════════════════
    DESIGN TOKENS (local scope, inherit global where possible)
 ═══════════════════════════════════════════════════ */
@@ -366,12 +364,9 @@ body:has(.som-datasheet-dialog[open]) {
 ═══════════════════════════════════════════════════ */
 
 .som-hero {
+  --product-hero-backdrop: url('../image/sys0mod/Somherosec.webp') center bottom / 100% auto no-repeat;
   position: relative;
   background-color: #F3F8FF;
-  background-image: url('../image/sys0mod/Somherosec.webp');
-  background-size: 100% auto;
-  background-position: center bottom;
-  background-repeat: no-repeat;
   /* Trim roughly 8% from the top while keeping the platform in view. */
   aspect-ratio: 1843 / 785;
   display: flex;
@@ -1192,6 +1187,9 @@ body:has(.som-datasheet-dialog[open]) {
   }
 
   .som-hero {
+    --product-hero-backdrop:
+      linear-gradient(#F3F8FF, transparent 42%) center bottom / 100% calc(100vw * 853 / 1843) no-repeat,
+      url('../image/sys0mod/Somherosec.webp') center bottom / 100% auto no-repeat;
     aspect-ratio: auto;
   }
 
@@ -1383,12 +1381,10 @@ body:has(.som-datasheet-dialog[open]) {
 
 @media (max-width: 640px) {
   .som-hero {
+    --product-hero-backdrop:
+      linear-gradient(180deg, transparent calc(100vw + 70px), #FFFFFF calc(100vw + 130px)) center top / 100% 100% no-repeat,
+      url('../image/sys0mod/somheromob.webp') center -25vw / 100% auto no-repeat;
     background-color: #FFFFFF;
-    background-image:
-      linear-gradient(180deg, transparent calc(100vw + 70px), #FFFFFF calc(100vw + 130px)),
-      url('../image/sys0mod/somheromob.webp');
-    background-size: 100% 100%, 100% auto;
-    background-position: center top, center -25vw;
   }
 
   .som-hero-product {

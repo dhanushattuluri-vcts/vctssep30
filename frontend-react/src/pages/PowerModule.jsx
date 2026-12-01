@@ -30,9 +30,9 @@ import {
   Radio,
   Check,
 } from 'lucide-react';
-import heroModuleImage from '../assets/image/PMODULE/PMherosectranp.png';
-import moduleFrontImage from '../assets/image/PMODULE/power-module-front.png';
-import moduleAnimation from '../assets/image/PMODULE/power-module-front-back.gif';
+import heroModuleImage from '../assets/image/PMODULE/PMherosectranp.webp';
+import moduleFrontImage from '../assets/image/PMODULE/power-module-front.webp';
+import moduleAnimation from '../assets/image/PMODULE/power-module-front-back.webp';
 import applicationSoCImage from '../assets/image/PMODULE/application-soc.webp';
 import applicationIndustrialImage from '../assets/image/PMODULE/application-industrial.webp';
 import applicationEdgeAIImage from '../assets/image/PMODULE/application-edgeai.webp';
@@ -43,6 +43,7 @@ import ProductSpecificationPanels from '../components/ProductSpecificationPanels
 import '../assets/css/SOM.css';
 import '../assets/css/PowerModule.css';
 import '../assets/css/PowerModuleDesktop.css';
+import '../assets/css/ProductHero.css';
 
 // ─────────────────────────────────────────────────────────────────
 // Application imagery and product assets.
@@ -141,7 +142,7 @@ function FaqItem({ item, index, isOpen, onToggle, onOpen, useSomStyles = false }
 
 function HeroProduct() {
   return (
-    <div className="pm-hero-product-wrap pm-reveal">
+    <div className="pm-hero-product-wrap product-hero-art">
       <div className="pm-hero-product-image-layer">
         <img
           src={PM_ASSETS.heroModule.src}
@@ -437,20 +438,20 @@ function PowerModuleIntro() {
   return (
     <>
       {/* ── SECTION 2: HERO ─────────────────────────────────────── */}
-      <section className="pm-hero" aria-label="Product hero">
+      <section className="pm-hero product-hero" aria-label="Product hero">
         <div className="pm-hero-inner">
           {/* Left column — text */}
           <div className="pm-hero-content">
-            <span className="pm-eyebrow pm-reveal">High-performance power module</span>
+            <span className="pm-eyebrow product-hero-reveal">High-performance power module</span>
             <h1 className="pm-hero-title">
-              <span className="pm-hero-title-line pm-reveal">More Power.</span>
-              <span className="pm-hero-title-line pm-hero-title-line--accent pm-reveal">Smarter Control.</span>
+              <span className="pm-hero-title-line product-hero-title-line"><span>More Power.</span></span>
+              <span className="pm-hero-title-line pm-hero-title-line--accent product-hero-title-line"><span>Smarter Control.</span></span>
             </h1>
-            <p className="pm-hero-lede pm-reveal">
+            <p className="pm-hero-lede product-hero-reveal">
               Custom digital power management for demanding SoC platforms. Load-side regulation,
               intelligent telemetry, and advanced protection in a compact design.
             </p>
-            <div className="pm-hero-actions pm-reveal">
+            <div className="pm-hero-actions product-hero-reveal">
               <ViewSpecificationsLink />
               <a href="/contact" className="pm-btn-secondary">Contact Sales</a>
             </div>

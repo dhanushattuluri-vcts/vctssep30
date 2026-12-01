@@ -18,6 +18,7 @@ import communicationSystems from '../assets/image/sys0mod/E_5g_communication.web
 import medicalDevices from '../assets/image/sys0mod/F_medical_healthcare.webp';
 import ProductSpecificationPanels from '../components/ProductSpecificationPanels.jsx';
 import '../assets/css/SOM.css';
+import '../assets/css/ProductHero.css';
 
 // ─────────────────────────────────────────────
 // 1. HERO DATA
@@ -402,7 +403,7 @@ function HeroProduct() {
   return (
     <button
       type="button"
-      className="som-hero-product"
+      className="som-hero-product product-hero-art"
       aria-label="Interactive SOM module. Use arrow keys to tilt."
       onPointerMove={tiltToPointer}
       onPointerDown={(event) => {
@@ -425,8 +426,8 @@ function HeroProduct() {
       <img
         src={somModuleImage}
         alt="VCT SOM iMX8M-PLUS system on module"
-        width="3840"
-        height="3367"
+        width="1920"
+        height="1684"
         fetchPriority="high"
         decoding="async"
         draggable={false}
@@ -599,25 +600,25 @@ export default function SOM() {
 
       {/* HERO */}
       <section
-        className="som-hero"
+        className="som-hero product-hero"
         aria-label="Product hero"
       >
         <div className="som-hero-container">
           <div className="som-hero-content">
-            <span className="som-eyebrow">{heroData.eyebrow}</span>
+            <span className="som-eyebrow product-hero-reveal">{heroData.eyebrow}</span>
             <h1 className="som-hero-title">
-              <span className="som-title-line">{heroData.titleLine1}</span>
-              <span className="som-title-line som-title-accent">{heroData.titleLine2}</span>
+              <span className="som-title-line product-hero-title-line"><span>{heroData.titleLine1}</span></span>
+              <span className="som-title-line som-title-accent product-hero-title-line"><span>{heroData.titleLine2}</span></span>
             </h1>
-            <p className="som-title-highlight">{heroData.titleHighlight}</p>
-            <p className="som-hero-lede">{heroData.lede}</p>
-            <div className="som-hero-actions">
+            <p className="som-title-highlight product-hero-reveal">{heroData.titleHighlight}</p>
+            <p className="som-hero-lede product-hero-reveal">{heroData.lede}</p>
+            <div className="som-hero-actions product-hero-reveal">
               <DatasheetRequest />
               <a href="#specifications" className="som-btn-secondary" aria-label="Jump to specifications">
                 View Specifications
               </a>
             </div>
-            <div className="som-hero-stats">
+            <div className="som-hero-stats product-hero-reveal">
               {heroData.stats.map((s) => (
                 <div className="som-hero-stat" key={s.label}>
                   <div className="som-stat-value">
