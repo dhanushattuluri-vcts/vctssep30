@@ -440,17 +440,17 @@ function PowerModuleIntro() {
       <section className="pm-hero" aria-label="Product hero">
         <div className="pm-hero-inner">
           {/* Left column — text */}
-          <div className="pm-hero-content pm-reveal">
-            <span className="pm-eyebrow">High-performance power module</span>
+          <div className="pm-hero-content">
+            <span className="pm-eyebrow pm-reveal">High-performance power module</span>
             <h1 className="pm-hero-title">
-              <span className="pm-hero-title-line">More Power.</span>
-              <span className="pm-hero-title-line pm-hero-title-line--accent">Smarter Control.</span>
+              <span className="pm-hero-title-line pm-reveal">More Power.</span>
+              <span className="pm-hero-title-line pm-hero-title-line--accent pm-reveal">Smarter Control.</span>
             </h1>
-            <p className="pm-hero-lede">
+            <p className="pm-hero-lede pm-reveal">
               Custom digital power management for demanding SoC platforms. Load-side regulation,
               intelligent telemetry, and advanced protection in a compact design.
             </p>
-            <div className="pm-hero-actions">
+            <div className="pm-hero-actions pm-reveal">
               <ViewSpecificationsLink />
               <a href="/contact" className="pm-btn-secondary">Contact Sales</a>
             </div>
